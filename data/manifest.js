@@ -4,7 +4,7 @@
   아래 items 배열에 한 줄만 추가하면 됩니다. 자세한 방법은 docs/ADD_ITEM.md 참고.
 
   - 모든 그림은 400 x 700 크기의 같은 캔버스에 그립니다. (그래서 겹치기만 하면 몸에 딱 맞아요)
-  - slot  : 어느 부위인지 (hair, hat, neck, top, dress, bottom, shoes, back, hand)
+  - slot  : 어느 부위인지 (hair, hat, eyes, face, neck, top, dress, bottom, shoes, back, hand)
   - theme : 어느 주제 탭에 보일지 (girl, boy, princess, prince, christmas)
   - src   : 앞에 그려지는 그림.  back : (선택) 몸 뒤에 그려지는 그림 (뒷머리, 망토 등)
   - tint  : (선택) 색 바꾸기에서 바뀔 '주인공 색'. 비우면 tools/build_bundle.py 가 가장 넓은 색을 자동으로 찾아요.
@@ -22,6 +22,8 @@ window.SUHYUN_DATA = {
     top:    { label: '윗옷',      icon: '👕', z: 40, crop: [100, 180, 200], anchor: [200, 270] },
     shoes:  { label: '신발',      icon: '👟', z: 45, crop: [110, 500, 180], anchor: [200, 590] },
     neck:   { label: '목도리',    icon: '🧣', z: 50, crop: [140, 180, 130], anchor: [200, 215] },
+    face:   { label: '얼굴 꾸미기', icon: '😊', z: 64, crop: [100, 90, 200],  anchor: [200, 160] },
+    eyes:   { label: '안경·마스크', icon: '🕶️', z: 66, crop: [100, 90, 200],  anchor: [200, 146] },
     hat:    { label: '모자',      icon: '🎩', z: 70, crop: [90, 10, 220],   anchor: [200, 60] },
     hand:   { label: '들고 있는 것', icon: '🪄', z: 80, crop: [190, 90, 230], anchor: [290, 300] }
   },
@@ -332,5 +334,40 @@ window.SUHYUN_DATA = {
     { id: 'jb-ponytail', theme: 'jobs', slot: 'hair', name: '포니테일', src: 'assets/items/girl/hair-ponytail.svg', back: 'assets/items/girl/hair-ponytail-back.svg', tint: '#5A3E2B', crop: [40, 10, 320] },
     { id: 'jb-bowl', theme: 'jobs', slot: 'hair', name: '바가지 머리', src: 'assets/items/boy/hair-bowl.svg', tint: '#2B2540' },
     { id: 'jb-braid', theme: 'jobs', slot: 'hair', name: '땋은 머리', src: 'assets/items/girl/hair-braid.svg', back: 'assets/items/girl/hair-braid-back.svg', tint: '#C9783D', crop: [40, 10, 320] },
+
+    // ---- 9차: 얼굴 악세사리 ----
+    { id: 'g-glasses', theme: 'girl', slot: 'eyes', name: '동그란 안경', src: 'assets/items/face/glasses-round.svg', tint: '#FF7AA8' },
+    { id: 'g-heartglass', theme: 'girl', slot: 'eyes', name: '하트 안경', src: 'assets/items/face/glasses-heart.svg', tint: '#FF4F86' },
+    { id: 'g-cheek', theme: 'girl', slot: 'face', name: '하트 볼 스티커', src: 'assets/items/face/cheek-heart.svg', tint: '#FF7AA8' },
+    { id: 'g-freckles', theme: 'girl', slot: 'face', name: '주근깨', src: 'assets/items/face/freckles.svg', tint: '#B5703E' },
+    { id: 'g-bandaid', theme: 'girl', slot: 'face', name: '반창고', src: 'assets/items/face/bandaid.svg', tint: '#F6D2B0' },
+    { id: 'b-sunglass', theme: 'boy', slot: 'eyes', name: '선글라스', src: 'assets/items/face/sunglasses.svg', tint: '#2B2540' },
+    { id: 'b-glasses', theme: 'boy', slot: 'eyes', name: '파랑 안경', src: 'assets/items/face/glasses-square.svg', tint: '#3F96EE' },
+    { id: 'b-mask', theme: 'boy', slot: 'eyes', name: '영웅 마스크', src: 'assets/items/face/mask-hero.svg', tint: '#E0463F' },
+    { id: 'b-bandaid', theme: 'boy', slot: 'face', name: '반창고', src: 'assets/items/face/bandaid.svg', tint: '#F6D2B0' },
+    { id: 'b-mustache', theme: 'boy', slot: 'face', name: '콧수염', src: 'assets/items/face/mustache.svg', tint: '#5A3E2B' },
+    { id: 'b-freckles', theme: 'boy', slot: 'face', name: '주근깨', src: 'assets/items/face/freckles.svg', tint: '#B5703E' },
+    { id: 'pr-starglass', theme: 'princess', slot: 'eyes', name: '별 안경', src: 'assets/items/face/glasses-star.svg', tint: '#FFC83D' },
+    { id: 'pr-sparkle', theme: 'princess', slot: 'face', name: '반짝 볼 스티커', src: 'assets/items/face/cheek-sparkle.svg', tint: '#B28CF0' },
+    { id: 'pr-glasses', theme: 'princess', slot: 'eyes', name: '동그란 안경', src: 'assets/items/face/glasses-round.svg', tint: '#FF7AA8' },
+    { id: 'pc-mustache', theme: 'prince', slot: 'face', name: '콧수염', src: 'assets/items/face/mustache.svg', tint: '#5A3E2B' },
+    { id: 'pc-monocle', theme: 'prince', slot: 'eyes', name: '외알 안경', src: 'assets/items/face/monocle.svg', tint: '#FFC83D' },
+    { id: 'pc-sunglass', theme: 'prince', slot: 'eyes', name: '선글라스', src: 'assets/items/face/sunglasses.svg', tint: '#2B2540' },
+    { id: 'x-nose', theme: 'christmas', slot: 'face', name: '루돌프 코', src: 'assets/items/face/nose-rudolph.svg', tint: '#E0463F' },
+    { id: 'x-beard', theme: 'christmas', slot: 'face', name: '산타 수염', src: 'assets/items/face/beard-santa.svg', tint: '#FFFFFF' },
+    { id: 'x-snowcheek', theme: 'christmas', slot: 'face', name: '눈꽃 볼 스티커', src: 'assets/items/face/cheek-snow.svg', tint: '#FFFFFF' },
+    { id: 'x-starglass', theme: 'christmas', slot: 'eyes', name: '별 안경', src: 'assets/items/face/glasses-star.svg', tint: '#FFC83D' },
+    { id: 'hb-yeonji', theme: 'hanbok', slot: 'face', name: '연지 곤지', src: 'assets/items/face/yeonji.svg', tint: '#F46A63' },
+    { id: 'hw-fangs', theme: 'halloween', slot: 'face', name: '송곳니', src: 'assets/items/face/fangs.svg', tint: '#FFFFFF' },
+    { id: 'hw-whiskers', theme: 'halloween', slot: 'face', name: '고양이 수염', src: 'assets/items/face/whiskers.svg', tint: '#FF9BC0' },
+    { id: 'hw-glasses', theme: 'halloween', slot: 'eyes', name: '호박 안경', src: 'assets/items/face/glasses-round-orange.svg', tint: '#FF9B3D' },
+    { id: 'an-panda-e', theme: 'animal', slot: 'eyes', name: '판다 눈', src: 'assets/items/face/panda.svg', tint: '#2B2540' },
+    { id: 'an-teeth', theme: 'animal', slot: 'face', name: '토끼 이빨', src: 'assets/items/face/teeth.svg', tint: '#FFFFFF' },
+    { id: 'an-whiskers', theme: 'animal', slot: 'face', name: '고양이 수염', src: 'assets/items/face/whiskers.svg', tint: '#FF9BC0' },
+    { id: 'an-cheek', theme: 'animal', slot: 'face', name: '하트 볼 스티커', src: 'assets/items/face/cheek-heart.svg', tint: '#FF7AA8' },
+    { id: 'jb-glasses', theme: 'jobs', slot: 'eyes', name: '의사 안경', src: 'assets/items/face/glasses-doctor.svg', tint: '#2B2540' },
+    { id: 'jb-goggles', theme: 'jobs', slot: 'eyes', name: '고글', src: 'assets/items/face/goggles.svg', tint: '#3F96EE' },
+    { id: 'jb-mustache', theme: 'jobs', slot: 'face', name: '콧수염', src: 'assets/items/face/mustache.svg', tint: '#5A3E2B' },
+    { id: 'jb-bandaid', theme: 'jobs', slot: 'face', name: '반창고', src: 'assets/items/face/bandaid.svg', tint: '#F6D2B0' },
   ]
 };

@@ -1012,6 +1012,80 @@ f, b = h_bob('#2B2540'); whair(HW, 'bob', f, b)
 whair(HW, 'mohawk', h_mohawk('#FF9B3D'))
 whair(AN, 'bunbun', h_bunbun('#D9B27C', '#FFFFFF'))
 
+F = 'items/face/'
+# ------------------------------------------------------------------ 9차 추가: 얼굴 악세사리 (face 부위, 눈 (172,144)/(228,144), 입 y168~180)
+def fring(d_shape, col, w=4, lens='#DFF3FF', lens_op=.35):
+    """윤곽선 + 색 테두리 + 투명한 렌즈를 가진 안경알 하나. d_shape는 path d."""
+    return (f'<path d="{d_shape}" fill="{lens}" fill-opacity="{lens_op}" stroke="{INK}" stroke-width="{w+6}" stroke-linejoin="round"/>'
+            f'<path d="{d_shape}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linejoin="round"/>')
+def circ_d(cx, cy, r):
+    return f'M{cx-r} {cy} a{r} {r} 0 1 0 {2*r} 0 a{r} {r} 0 1 0 {-2*r} 0 Z'
+def rrect_d(cx, cy, w, h, r):
+    x, y = cx - w/2, cy - h/2
+    return f'M{x+r} {y} H{x+w-r} Q{x+w} {y} {x+w} {y+r} V{y+h-r} Q{x+w} {y+h} {x+w-r} {y+h} H{x+r} Q{x} {y+h} {x} {y+h-r} V{y+r} Q{x} {y} {x+r} {y} Z'
+def heart_d(cx, cy, s):
+    return f'M{cx} {cy+s} C{cx-s*1.6} {cy-s*0.2} {cx-s*0.6} {cy-s*1.2} {cx} {cy-s*0.4} C{cx+s*0.6} {cy-s*1.2} {cx+s*1.6} {cy-s*0.2} {cx} {cy+s} Z'
+def glasses(shape_fn, col, w=4):
+    s = lp('M189 142 Q200 136 211 142', col, w) + lp('M154 140 L133 136', col, w) + lp('M246 140 L267 136', col, w)
+    s += fring(shape_fn(172, 146), col, w) + fring(shape_fn(228, 146), col, w)
+    return s + hl('M160 138 Q164 133 170 132', 3.5) + hl('M216 138 Q220 133 226 132', 3.5)
+
+write(F + 'glasses-round.svg', svg(glasses(lambda x, y: circ_d(x, y, 17), '#FF7AA8')))
+write(F + 'glasses-round-orange.svg', svg(glasses(lambda x, y: circ_d(x, y, 17), '#FF9B3D')))
+write(F + 'glasses-square.svg', svg(glasses(lambda x, y: rrect_d(x, y, 36, 28, 8), '#3F96EE')))
+write(F + 'glasses-doctor.svg', svg(glasses(lambda x, y: rrect_d(x, y, 36, 26, 7), '#2B2540')))
+write(F + 'glasses-heart.svg', svg(glasses(lambda x, y: heart_d(x, y - 2, 13), '#FF4F86', 3.5)))
+write(F + 'glasses-star.svg', svg(glasses(lambda x, y: star(x, y, 21, 10), '#FFC83D', 3.5)))
+# 선글라스
+sun = lp('M189 142 Q200 138 211 142', '#2B2540', 4) + lp('M153 138 L133 134', '#2B2540', 4) + lp('M247 138 L267 134', '#2B2540', 4)
+for cx in (172, 228):
+    sun += P(f'M{cx-21} 132 H{cx+21} Q{cx+22} 164 {cx} 162 Q{cx-22} 164 {cx-21} 132 Z', '#2B2540', 4)
+sun += hl('M158 140 L164 134', 3.5) + hl('M214 140 L220 134', 3.5)
+write(F + 'sunglasses.svg', svg(sun))
+# 외알 안경 (오른쪽 눈 + 사슬)
+mono = L('M244 160 Q260 190 252 232', INK, 6) + L('M244 160 Q260 190 252 232', '#FFC83D', 2.5, 'stroke-dasharray="4 3"') + fring(circ_d(228, 146, 19), '#FFC83D', 4) + hl('M216 138 Q220 133 227 132', 3.5)
+write(F + 'monocle.svg', svg(mono))
+# 고글
+gog = lp('M130 148 H270', '#3A3050', 8) + lp('M190 146 H210', '#3F96EE', 6)
+gog += fring(circ_d(172, 146, 21), '#3F96EE', 5, '#BFE8FF', .5) + fring(circ_d(228, 146, 21), '#3F96EE', 5, '#BFE8FF', .5) + hl('M158 138 Q162 132 170 130', 4) + hl('M214 138 Q218 132 226 130', 4)
+write(F + 'goggles.svg', svg(gog))
+
+# 볼 스티커
+write(F + 'cheek-heart.svg', svg(heart(150, 165, 7, '#FF7AA8') + heart(250, 165, 7, '#FF7AA8')))
+write(F + 'cheek-sparkle.svg', svg(P(star(150, 164, 11, 4.8), '#B28CF0', 3) + P(star(250, 164, 11, 4.8), '#B28CF0', 3) + P(star(162, 154, 5, 2.2), '#FFFFFF', 2) + P(star(238, 154, 5, 2.2), '#FFFFFF', 2)))
+write(F + 'cheek-snow.svg', svg(flake(150, 165, 10) + flake(250, 165, 10)))
+write(F + 'freckles.svg', svg(''.join(C(x, y, 2.4, '#B5703E', 0) for x, y in ((156, 160), (148, 166), (162, 168), (244, 160), (252, 166), (238, 168), (194, 157), (206, 157), (200, 162)))))
+band = P('M229 161 H263 Q267 161 267 165 V171 Q267 175 263 175 H229 Q225 175 225 171 V165 Q225 161 229 161 Z', '#F6D2B0') + P('M240 161 H252 V175 H240 Z', '#FFFFFF', 2.5) + C(232, 168, 1.6, INK, 0) + C(260, 168, 1.6, INK, 0) + C(246, 168, 1.6, INK, 0)
+write(F + 'bandaid.svg', svg(f'<g transform="rotate(-25 246 168)">{band}</g>'))
+# 콧수염
+write(F + 'mustache.svg', svg(P('M200 163 Q186 154 168 160 Q158 167 172 172 Q188 170 200 168 Q212 170 228 172 Q242 167 232 160 Q214 154 200 163 Z', '#5A3E2B') + hl('M176 163 Q184 160 192 162', 3.5)))
+# 영웅 눈 마스크 (눈 구멍이 뚫려 있음)
+hole = lambda cx: f'M{cx-12} 144 a12 15 0 1 0 24 0 a12 15 0 1 0 -24 0 Z'
+mask = f'<path d="M132 130 Q200 108 268 130 Q276 164 244 166 Q222 164 200 154 Q178 164 156 166 Q124 164 132 130 Z {hole(172)} {hole(228)}" fill="#E0463F" fill-rule="evenodd" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>'
+write(F + 'mask-hero.svg', svg(mask + hl('M146 130 Q166 120 186 120', 4)))
+# 루돌프 코
+write(F + 'nose-rudolph.svg', svg(C(200, 160, 10, '#E0463F') + hl('M195 155 Q197 152 201 152', 3)))
+# 산타 수염
+beard = P('M126 148 C122 214 160 242 200 242 C240 242 278 214 274 148 C268 168 252 176 238 174 C222 168 214 168 200 168 C186 168 178 168 162 174 C148 176 132 168 126 148 Z', '#FFFFFF')
+beard += shade('M150 214 Q200 236 250 214 Q226 244 200 244 Q174 244 150 214 Z', .1) + E(178, 172, 20, 10, '#FFFFFF') + E(222, 172, 20, 10, '#FFFFFF') + P('M190 182 Q200 192 210 182 Q200 186 190 182 Z', '#C8475D', 3) + L('M150 190 Q156 206 170 212', INK, 3, 'opacity=".15"') + L('M250 190 Q244 206 230 212', INK, 3, 'opacity=".15"')
+write(F + 'beard-santa.svg', svg(beard))
+# 연지 곤지
+write(F + 'yeonji.svg', svg(f'<circle cx="150" cy="165" r="10" fill="#F46A63"/><circle cx="250" cy="165" r="10" fill="#F46A63"/><circle cx="200" cy="104" r="6.5" fill="#F46A63" stroke="{INK}" stroke-width="2.5"/>'))
+# 송곳니
+write(F + 'fangs.svg', svg(P('M188 172 L193 187 L198 174 Z', '#FFFFFF', 2.8) + P('M202 174 L207 187 L212 172 Z', '#FFFFFF', 2.8)))
+# 고양이 수염 + 코
+wh = ''.join(L(d, INK, 3) for d in ('M146 160 L116 154', 'M146 168 L114 170', 'M148 176 L120 188', 'M254 160 L284 154', 'M254 168 L286 170', 'M252 176 L280 188'))
+write(F + 'whiskers.svg', svg(wh + P('M193 155 Q200 151 207 155 Q204 165 200 165 Q196 165 193 155 Z', '#FF9BC0', 3)))
+# 판다 눈
+pan = ''
+for cx, rot in ((172, -22), (228, 22)):
+    pan += f'<g transform="rotate({rot} {cx} 146)">' + E(cx, 146, 17, 23, '#2B2540', 0) + '</g>'
+    pan += E(cx, 145, 7, 9, '#FFFFFF', 0) + f'<ellipse cx="{cx}" cy="146" rx="4.2" ry="5.5" fill="{INK}"/><circle cx="{cx+1.8}" cy="143.5" r="1.6" fill="#fff"/>'
+pan += E(200, 160, 7, 5, '#2B2540', 0)
+write(F + 'panda.svg', svg(pan))
+# 토끼 이빨
+write(F + 'teeth.svg', svg(P('M190 177 H199 V188 Q199 192 195 192 Q190 192 190 188 Z', '#FFFFFF', 3) + P('M201 177 H210 V188 Q210 192 206 192 Q201 192 201 188 Z', '#FFFFFF', 3)))
+
 # ------------------------------------------------------------------ backdrops (tiles)
 def tile(shapes, bg, name):
     write(f'backdrops/{name}.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160"><rect width="160" height="160" fill="{bg}"/>{shapes}</svg>\n')

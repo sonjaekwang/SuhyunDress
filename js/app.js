@@ -4,7 +4,7 @@
   const $ = (s) => document.querySelector(s);
   const KEY = 'suhyun-dress-v1';
   const BODY_Z = 20;
-  const SLOT_ORDER = ['hair', 'hat', 'top', 'dress', 'bottom', 'shoes', 'neck', 'back', 'hand'];
+  const SLOT_ORDER = ['hair', 'hat', 'eyes', 'face', 'top', 'dress', 'bottom', 'shoes', 'neck', 'back', 'hand'];
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const itemById = Object.fromEntries(D.items.map((i) => [i.id, i]));
@@ -317,7 +317,7 @@
     } else {
       for (const s of ['top', 'bottom']) { const it = pick(s); if (it) wear(it, true); }
     }
-    const chance = { hat: 0.75, shoes: 1, neck: 0.5, back: 0.5, hand: 0.7 };
+    const chance = { hat: 0.75, eyes: 0.3, face: 0.4, shoes: 1, neck: 0.5, back: 0.5, hand: 0.7 };
     for (const [s, p] of Object.entries(chance)) {
       const it = pick(s);
       if (it && Math.random() < p) wear(it, true);
