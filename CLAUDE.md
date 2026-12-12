@@ -7,6 +7,7 @@
 2. `docs/ADD_ITEM.md`의 캔버스(400×700)와 몸 기준 좌표, 부위(slot) 규칙을 따릅니다.
 3. `tools/gen_assets.py`의 도우미 함수(`sil`, `P`, `L`, `C`, `hl`, `shade`, `star`, `mirror`)로 그립니다. 새 아이템은 이 파일의 "2차 추가 아이템" 아래에 이어 붙입니다.
 4. `data/manifest.js`에 한 줄 등록합니다. 코드(`js/app.js`)는 새 옷 때문에 바꾸지 않습니다.
+   그 뒤 **`python3 tools/build_bundle.py`** 를 실행합니다(색 바꾸기용 `data/svg-bundle.js` 갱신). 옷의 가장 큰 면은 한 가지 색으로 칠하고, 자동 감지된 주인공 색이 틀리면 manifest에 `tint`를 적습니다.
 5. 몸에 입힌 모습을 스크린샷(Playwright)으로 확인합니다. 기존 아이템과 이질감이 있으면 고칩니다.
 
 ## 구조
@@ -14,6 +15,7 @@
 - `data/manifest.js` — 옷장 목록 (슬롯, 주제, 캐릭터, 피부색)
 - `assets/base/` 몸, `assets/items/<주제>/` 옷, `assets/backdrops/` 배경
 - `tools/gen_assets.py` — 그림 도우미와 생성 스크립트 (실행하면 정의된 SVG를 덮어씀)
+- `tools/build_bundle.py` — SVG를 `data/svg-bundle.js`로 묶고 색 바꾸기용 주인공 색을 찾음 (자동 생성 파일은 직접 고치지 않음)
 
 ## 하지 말 것
 - 스타일 변경(색 톤, 선 두께, 그림체)은 사용자 승인 없이 하지 않습니다.

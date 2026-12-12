@@ -36,6 +36,10 @@
 
     <section class="tray" aria-label="옷장">
       <nav class="themes" id="themes" role="tablist" aria-label="주제 고르기"></nav>
+      <div class="paint" id="paint" hidden>
+        <div class="paint-worn" id="paint-worn" role="group" aria-label="색을 바꿀 옷 고르기"></div>
+        <div class="paint-colors" id="paint-colors" role="group" aria-label="색 고르기"></div>
+      </div>
       <div class="items" id="items" role="tabpanel"></div>
     </section>
 
@@ -43,6 +47,7 @@
   </main>
 
   <script src="data/manifest.js"></script>
+  <script src="data/svg-bundle.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

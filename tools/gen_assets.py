@@ -498,6 +498,53 @@ pouch += P('M270 376 Q282 366 294 372 Q306 366 318 376 L316 388 Q294 396 272 388
 pouch += L('M294 424 L294 446', '#FFD45E', 6) + C(294, 450, 5, '#FFD45E', 3)
 write(H + 'hand-pouch.svg', svg(pouch))
 
+# ------------------------------------------------------------------ 4차 추가: 부족한 부위 채우기
+# 신발(장화), 목걸이·반다나, 망토, 머리, 바지, 산타 자루, 한복 분리형
+write(G + 'shoes-boots.svg', boots('#FFD45E', '#FF7AA8'))
+write(B + 'shoes-boots.svg', boots('#3F96EE', '#FFD45E'))
+
+chain = L('M168 208 Q200 266 232 208', '#FFC83D', 4) + heart(200, 268, 10, '#FF4F86')
+write(G + 'neck-heart.svg', svg(chain))
+band = P('M160 198 Q200 220 240 198 L234 216 L200 262 L166 216 Z', '#E0463F') + ''.join(C(x, y, 4, '#FFFFFF', 0) for x, y in ((184, 218), (216, 218), (200, 238), (200, 214)))
+write(B + 'neck-bandana.svg', svg(band))
+
+write(G + 'back-cape.svg', cape('#FF9BC0', '#FFFFFF'))
+write(B + 'back-cape.svg', svg(P('M150 204 L250 204 L306 534 Q200 560 94 534 Z', '#3F96EE') + shade('M94 534 Q200 560 306 534 L303 520 Q200 546 97 520 Z', .15) + P('M94 534 Q200 560 306 534 L304 524 Q200 550 96 524 Z', '#FFD45E', 3) + P(star(200, 400, 26, 11), '#FFD45E', 3)))
+
+curls = sil([('c', 150, 96, 24), ('c', 176, 76, 26), ('c', 206, 70, 26), ('c', 234, 78, 26), ('c', 254, 98, 24), ('c', 136, 128, 16), ('c', 264, 128, 16), ('e', 200, 88, 64, 30)], '#6B4A34')
+write(B + 'hair-curly.svg', svg(curls + hl('M160 66 Q174 56 190 56') + hl('M142 90 Q146 82 152 78', 4)))
+
+write(PR + 'hair-pink.svg', hair_front('bangs', '#FF9BC0'))
+write(PR + 'hair-pink-back.svg', hair_long_back('#FF9BC0'))
+write(PC + 'hair-brown.svg', hair_front('short', '#6B4A34'))
+write(PC + 'bottom-navy.svg', pants('#3E5CC9', '#FFC83D', '#fff'))
+
+sack = P('M232 262 Q330 226 340 330 Q346 424 280 432 Q238 424 234 342 Z', '#E0463F') + shade('M280 432 Q346 424 340 330 L330 340 Q330 410 280 420 Z', .14)
+sack += P('M226 270 Q262 236 306 250 L300 274 Q262 262 232 292 Z', '#FFFFFF') + hl('M300 310 Q312 340 304 380', 5)
+sack += P(star(300, 350, 14, 6), '#FFD45E', 3)
+write(X + 'back-sack.svg', svg(sack))
+
+def chima(color, trim):
+    sk = 'M146 262 H254 C262 360 320 470 332 562 Q200 586 68 562 C80 470 138 360 146 262 Z'
+    s = P(sk, color) + shade('M68 562 Q200 586 332 562 L330 548 Q200 572 70 548 Z', .13) + hl('M128 440 C116 480 108 520 104 546', 5)
+    s += P('M146 258 H254 V274 H146 Z', trim, 3.5)
+    return svg(s)
+write(H + 'bottom-chima-pink.svg', chima('#FF7AA8', '#E0463F'))
+write(H + 'bottom-chima-blue.svg', chima('#6DB8F7', '#3F96EE'))
+
+def hanbok_short(jacket, cuff, trim):
+    arms = [('l', 'M158 224 L134 336', 34), ('l', 'M242 224 L266 336', 34),
+            ('p', 'M150 206 Q172 198 190 203 Q200 214 210 203 Q228 198 250 206 L254 274 Q254 280 246 280 L154 280 Q146 280 146 274 Z')]
+    s = sil(arms, jacket)
+    s += P('M114 330 Q132 340 152 330 L148 352 Q132 360 118 352 Z', cuff, 4) + P('M248 330 Q268 340 286 330 L282 352 Q268 360 252 352 Z', cuff, 4)
+    s += collar('#FFFFFF') + goreum(trim) + hl('M160 222 L146 300', 4)
+    return svg(s)
+write(H + 'top-jeogori-short.svg', hanbok_short('#FFE08A', '#FF9BC0', '#E0463F'))
+
+nori = C(205, 304, 8, '#E0463F', 3.5) + L('M205 312 L205 340', '#FFC83D', 5) + C(205, 346, 10, '#4FC08D', 3.5)
+nori += P('M196 358 L214 358 L218 394 L192 394 Z', '#FF7AA8', 3) + L('M198 372 L212 372', '#FFFFFF', 3) + L('M197 384 L213 384', '#FFFFFF', 3)
+write(H + 'neck-norigae.svg', svg(nori))
+
 # ------------------------------------------------------------------ backdrops (tiles)
 def tile(shapes, bg, name):
     write(f'backdrops/{name}.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160"><rect width="160" height="160" fill="{bg}"/>{shapes}</svg>\n')

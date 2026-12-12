@@ -11,7 +11,8 @@
   const charById = Object.fromEntries(D.characters.map((c) => [c.id, c]));
 
   /* ---------- 상태 ---------- */
-  let state = { char: D.characters[0].id, tone: D.tones[0].id, theme: D.themes[0].id, worn: {}, sound: true };
+  let state = { char: D.characters[0].id, tone: D.tones[0].id, theme: D.themes[0].id, worn: {}, tints: {}, sound: true };
+  let focus = null; // 색을 바꾸려고 고른 부위
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved) {
@@ -22,11 +23,33 @@
       for (const [slot, id] of Object.entries(saved.worn || {})) {
         if (itemById[id] && itemById[id].slot === slot) state.worn[slot] = id;
       }
+      for (const [slot, c] of Object.entries(saved.tints || {})) {
+        if (state.worn[slot] && /^#[0-9a-f]{6}$/i.test(c)) state.tints[slot] = c;
+      }
     }
   } catch (e) { /* 저장된 값이 없거나 망가졌으면 처음부터 */ }
   if (!state.worn.hair) state.worn.hair = charById[state.char].defaultHair;
 
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+  /* ---------- 색 바꾸기 (SVG 글자 속 '주인공 색'을 바꿔서 그려요) ---------- */
+  const BUNDLE = window.SUHYUN_SVG || {}, TINTS = window.SUHYUN_TINT || {};
+  const tintHex = (item) => item.tint || TINTS[item.src];
+  const canTint = (item) => !!(tintHex(item) && BUNDLE[item.src]);
+  const tintCache = new Map();
+  function srcOf(item, which, color) {
+    const path = item[which];
+    if (!path) return null;
+    const base = tintHex(item), svg = BUNDLE[path];
+    if (!color || !base || !svg || color.toLowerCase() === base.toLowerCase()) return path;
+    const key = path + '|' + color;
+    let url = tintCache.get(key);
+    if (!url) {
+      url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace(new RegExp(base, 'gi'), color));
+      tintCache.set(key, url);
+    }
+    return url;
+  }
 
   /* ---------- 소리 ---------- */
   let audio;
@@ -70,8 +93,8 @@
     for (const [slot, id] of Object.entries(state.worn)) {
       const it = itemById[id], sd = D.slots[slot];
       if (!it || !sd) continue;
-      list.push({ key: slot + ':front', src: it.src, z: sd.z });
-      if (it.back) list.push({ key: slot + ':back', src: it.back, z: sd.backZ || 15 });
+      list.push({ key: slot + ':front', src: srcOf(it, 'src', state.tints[slot]), z: sd.z });
+      if (it.back) list.push({ key: slot + ':back', src: srcOf(it, 'back', state.tints[slot]), z: sd.backZ || 15 });
     }
     return list;
   }
@@ -120,11 +143,13 @@
   function wear(item, silent) {
     const slot = item.slot;
     if (state.worn[slot] === item.id) {
-      delete state.worn[slot];
+      delete state.worn[slot]; delete state.tints[slot];
+      if (focus === slot) focus = null;
       if (!silent) sfx.take();
     } else {
-      for (const other of D.conflicts[slot] || []) delete state.worn[other];
-      state.worn[slot] = item.id;
+      for (const other of D.conflicts[slot] || []) { delete state.worn[other]; delete state.tints[other]; if (focus === other) focus = null; }
+      state.worn[slot] = item.id; delete state.tints[slot];
+      focus = slot;
       if (!silent) { sfx.wear(); sparkle(slot); }
     }
   }
@@ -156,7 +181,7 @@
         b.type = 'button'; b.className = 'item'; b.dataset.id = it.id;
         b.setAttribute('aria-label', it.name);
         const crop = it.crop || sd.crop;
-        const imgs = (it.back ? `<img src="${it.back}" alt="" style="${cropStyle(crop)}">` : '') + `<img src="${it.src}" alt="" style="${cropStyle(crop)}">`;
+        const imgs = (it.back ? `<img data-r="back" src="${it.back}" alt="" style="${cropStyle(crop)}">` : '') + `<img data-r="src" src="${it.src}" alt="" style="${cropStyle(crop)}">`;
         b.innerHTML = `<span class="thumb">${imgs}</span><span class="name">${it.name}</span>`;
         b.addEventListener('click', () => onItem(it));
         row.appendChild(b);
@@ -168,7 +193,56 @@
   }
   function markWorn() {
     const wornIds = new Set(Object.values(state.worn));
-    document.querySelectorAll('.item').forEach((b) => b.setAttribute('aria-pressed', wornIds.has(b.dataset.id)));
+    document.querySelectorAll('.item').forEach((b) => {
+      const it = itemById[b.dataset.id], on = wornIds.has(it.id);
+      b.setAttribute('aria-pressed', on);
+      const color = on ? state.tints[it.slot] : null;
+      b.querySelectorAll('img').forEach((im) => { const s = srcOf(it, im.dataset.r, color); if (im.getAttribute('src') !== s) im.src = s; });
+    });
+    renderPaint();
+  }
+
+  /* ---------- 색 고르기 줄 ---------- */
+  function buildPaint() {
+    const box = $('#paint-colors');
+    for (const c of D.palette || []) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'swatch'; b.dataset.color = c;
+      b.style.background = c; b.setAttribute('aria-label', '색 ' + c);
+      b.addEventListener('click', () => paintWith(c));
+      box.appendChild(b);
+    }
+    const r = document.createElement('button');
+    r.type = 'button'; r.className = 'swatch original'; r.id = 'paint-reset';
+    r.textContent = '↺'; r.setAttribute('aria-label', '원래 색으로');
+    r.addEventListener('click', () => paintWith(null));
+    box.appendChild(r);
+  }
+  function paintWith(color) {
+    if (!focus || !state.worn[focus]) return;
+    if (color) state.tints[focus] = color; else delete state.tints[focus];
+    sfx.tap(); if (color) sparkle(focus);
+    save(); renderStage({ quiet: true }); markWorn();
+  }
+  function renderPaint() {
+    const bar = $('#paint');
+    const slots = SLOT_ORDER.filter((s) => state.worn[s] && canTint(itemById[state.worn[s]]));
+    if (!slots.length) { bar.hidden = true; return; }
+    if (!focus || !slots.includes(focus)) focus = slots[slots.length - 1];
+    bar.hidden = false;
+    const worn = $('#paint-worn'); worn.replaceChildren(); worn.hidden = slots.length < 2;
+    for (const s of slots) {
+      const it = itemById[state.worn[s]];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'pchip'; b.setAttribute('aria-label', it.name + ' 색 바꾸기');
+      b.setAttribute('aria-pressed', s === focus);
+      b.textContent = D.slots[s].icon;
+      b.addEventListener('click', () => { focus = s; sfx.tap(); renderPaint(); });
+      worn.appendChild(b);
+    }
+    const cur = (state.tints[focus] || '').toLowerCase();
+    document.querySelectorAll('#paint-colors .swatch[data-color]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.color.toLowerCase() === cur));
+    $('#paint-reset').setAttribute('aria-pressed', !cur);
   }
 
   /* ---------- 주제 탭 ---------- */
@@ -232,7 +306,7 @@
     const mine = D.items.filter((i) => i.theme === state.theme);
     const pick = (slot) => { const l = mine.filter((i) => i.slot === slot); return l[Math.floor(Math.random() * l.length)]; };
     const keepHair = state.worn.hair;
-    state.worn = {};
+    state.worn = {}; focus = null;
     const hair = pick('hair');
     state.worn.hair = hair ? hair.id : keepHair || charById[state.char].defaultHair;
     const oneDress = pick('dress'), hasSeparates = pick('top') || pick('bottom');
@@ -246,11 +320,15 @@
       const it = pick(s);
       if (it && Math.random() < p) wear(it, true);
     }
+    state.tints = {};
+    for (const [slot, id] of Object.entries(state.worn)) {
+      if (slot !== 'hair' && canTint(itemById[id]) && Math.random() < 0.35) state.tints[slot] = D.palette[Math.floor(Math.random() * D.palette.length)];
+    }
     sfx.tada(); sparkle('hat'); sparkle('top'); sparkle('shoes');
     save(); renderStage(); markWorn();
   }
   function resetOutfit() {
-    state.worn = { hair: charById[state.char].defaultHair };
+    state.worn = { hair: charById[state.char].defaultHair }; state.tints = {}; focus = null;
     sfx.take(); save(); renderStage({ quiet: true }); markWorn();
   }
 
@@ -279,7 +357,7 @@
 
   /* ---------- 시작 ---------- */
   document.title = D.title; $('#title').textContent = D.title;
-  renderThemes(); renderCharacterControls();
+  renderThemes(); renderCharacterControls(); buildPaint();
   $('#btn-random').addEventListener('click', randomOutfit);
   $('#btn-reset').addEventListener('click', resetOutfit);
   $('#btn-save').addEventListener('click', savePicture);
