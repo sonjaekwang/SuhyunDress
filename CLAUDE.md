@@ -15,7 +15,13 @@
 - `data/manifest.js` — 옷장 목록 (슬롯, 주제, 캐릭터, 피부색)
 - `assets/base/` 몸, `assets/items/<주제>/` 옷, `assets/backdrops/` 배경
 - `tools/gen_assets.py` — 그림 도우미와 생성 스크립트 (실행하면 정의된 SVG를 덮어씀)
+- `data/version.js` — 버전 (직접 고치지 않고 `tools/bump_version.py`로)
 - `tools/build_bundle.py` — SVG를 `data/svg-bundle.js`로 묶고 색 바꾸기용 주인공 색을 찾음 (자동 생성 파일은 직접 고치지 않음)
+
+## 버전 (커밋할 때마다)
+- **커밋하기 전에 반드시** `python3 tools/bump_version.py <새 버전> "변경 내용 한 줄"` 을 실행합니다. (`data/version.js`, `index.html`의 `?v=`, `CHANGELOG.md`가 같이 바뀝니다)
+- 큰 기능 추가는 가운데 숫자(1.1.0), 아이템 추가·고침은 마지막 숫자(1.0.1)를 올립니다.
+- **사용자에게 커밋 결과를 알릴 때 새 버전(예: v1.0.1)을 꼭 말합니다.** 화면 아래쪽 '새로고침' 버튼은 이 버전이 바뀌었을 때 새 파일을 받아옵니다.
 
 ## 저장·앨범 (js/app.js)
 - 현재 코디는 `suhyun-dress-v1`, 앨범은 `suhyun-dress-album-v1`(localStorage)에 저장합니다. 앨범 항목은 옷 id와 색만 저장하므로, 이미 쓰인 옷 id는 바꾸거나 지우지 않습니다(앨범이 깨집니다).

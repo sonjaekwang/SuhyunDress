@@ -572,6 +572,39 @@
   /* ---------- 시작 ---------- */
   document.title = D.title; $('#title').textContent = D.title;
   renderThemes(); renderCharacterControls(); buildPaint();
+  /* ---------- 버전 · 새로고침 ---------- */
+  const VER = (window.SUHYUN_VERSION && window.SUHYUN_VERSION.version) || '?';
+  $('#ver-text').textContent = 'v' + VER;
+  try {
+    const was = localStorage.getItem('suhyun-dress-ver');
+    if (was && was !== VER) setTimeout(() => toast(`새 버전으로 바뀌었어요! ✨ v${VER}`), 600);
+    localStorage.setItem('suhyun-dress-ver', VER);
+  } catch (e) { /* 저장 못 해도 괜찮아요 */ }
+
+  async function refreshApp() {
+    const btn = $('#btn-refresh');
+    if (btn.classList.contains('busy')) return;
+    if (location.protocol === 'file:') { location.reload(); return; }
+    btn.classList.add('busy'); toast('새 버전을 확인하는 중이에요…');
+    try {
+      const base = location.href.split('#')[0].split('?')[0];
+      const bust = '?t=' + Date.now();
+      const [vr] = await Promise.all([
+        fetch('data/version.js' + bust, { cache: 'reload' }),
+        fetch(base + bust, { cache: 'reload' }),
+      ]);
+      const m = /version:\s*'([\d.]+)'/.exec(await vr.text());
+      if (m && m[1] === VER) { toast(`이미 최신 버전이에요 (v${VER})`); btn.classList.remove('busy'); return; }
+      toast('업데이트 중이에요! 잠깐만요 ✨');
+    } catch (e) {
+      toast('인터넷이 연결되어 있지 않아요');
+      btn.classList.remove('busy'); return;
+    }
+    save();
+    setTimeout(() => location.reload(), 500);
+  }
+  $('#btn-refresh').addEventListener('click', refreshApp);
+
   $('#btn-random').addEventListener('click', randomOutfit);
   $('#btn-new').addEventListener('click', newStart);
   $('#btn-photo').addEventListener('click', savePicture);

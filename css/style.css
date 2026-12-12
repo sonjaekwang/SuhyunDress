@@ -20,8 +20,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 :focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; border-radius: 12px; }
 
 /* ---------- layout ---------- */
+:root { --foot: 28px; }
 .app {
-  height: 100dvh;
+  height: calc(100dvh - var(--foot));
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(380px, 460px);
   gap: 20px;
@@ -303,6 +304,21 @@ h1 { margin: 0; font-weight: 400; font-size: clamp(22px, 3.2vw, 34px); letter-sp
   .nav.big { width: 44px; height: 44px; }
 }
 
+/* ---------- 버전 · 새로고침 ---------- */
+.ver {
+  height: var(--foot); display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 12px; color: color-mix(in srgb, var(--ink) 62%, white);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.ver button {
+  height: 22px; padding: 0 10px; border-radius: 11px; font-size: 12px; line-height: 1;
+  border: 2px solid color-mix(in srgb, var(--ink) 45%, white); background: #fff; color: inherit;
+}
+.ver button:active { transform: translateY(1px); }
+.ver button.busy span { display: inline-block; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ver button.busy span { animation: none; } }
+
 /* ---------- toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 30px);
@@ -382,7 +398,7 @@ h1 { margin: 0; font-weight: 400; font-size: clamp(22px, 3.2vw, 34px); letter-sp
   }
   h1 { display: none; }
   .stage-wrap { flex-direction: row; gap: 16px; }
-  .stage { flex: 0 0 auto; height: calc(100dvh - 36px); border-width: 4px; border-radius: 26px; }
+  .stage { flex: 0 0 auto; height: calc(100dvh - var(--foot) - 36px); border-width: 4px; border-radius: 26px; }
 
   .controls { order: -1; flex: none; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 14px; width: 132px; }
   .controls .group { width: 100%; }
@@ -402,7 +418,7 @@ h1 { margin: 0; font-weight: 400; font-size: clamp(22px, 3.2vw, 34px); letter-sp
 /* 키가 작은 가로 화면 (폰 가로 등) */
 @media (orientation: landscape) and (max-height: 560px) {
   .app { padding-top: 10px; padding-bottom: 10px; gap: 12px; }
-  .stage { height: calc(100dvh - 28px); border-width: 3px; border-radius: 22px; }
+  .stage { height: calc(100dvh - var(--foot) - 28px); border-width: 3px; border-radius: 22px; }
   .stage-wrap { gap: 10px; }
   .controls { width: 100px; gap: 8px; }
   #chars .chip { height: 38px; font-size: 0; gap: 0; }
