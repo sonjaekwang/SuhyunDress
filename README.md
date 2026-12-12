@@ -30,6 +30,9 @@ assets/base/        몸 (여자·남자 × 피부색 4종)
 assets/items/<주제>/ 옷·머리·소품 SVG
 assets/backdrops/   주제별 배경 무늬
 docs/ADD_ITEM.md    새 옷 추가 방법 + 그림 규칙
+docs/STYLE_GUIDE.md 승인된 그림 스타일 (새 그림은 모두 이 규칙)
+tools/gen_assets.py 그림 도우미 + 생성 스크립트
+CLAUDE.md           클로드가 새 그림을 만들 때 따르는 지침
 ```
 
 새 옷을 만들고 싶으면 [docs/ADD_ITEM.md](docs/ADD_ITEM.md)를 보세요.

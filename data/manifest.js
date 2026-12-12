@@ -59,12 +59,15 @@ window.SUHYUN_DATA = {
     // ---- 여자 ----
     { id: 'g-twin',   theme: 'girl', slot: 'hair',   name: '양갈래',   src: 'assets/items/girl/hair-twin.svg', back: 'assets/items/girl/hair-twin-back.svg' },
     { id: 'g-long',   theme: 'girl', slot: 'hair',   name: '긴 생머리', src: 'assets/items/girl/hair-long.svg', back: 'assets/items/girl/hair-long-back.svg' },
+    { id: 'g-bun',     theme: 'girl', slot: 'hair',   name: '똥머리',   src: 'assets/items/girl/hair-bun.svg' },
     { id: 'g-bow',    theme: 'girl', slot: 'hat',    name: '리본',     src: 'assets/items/girl/hat-bow.svg' },
+    { id: 'g-flower',  theme: 'girl', slot: 'hat',    name: '꽃 화관',   src: 'assets/items/girl/hat-flower.svg' },
     { id: 'g-heart',  theme: 'girl', slot: 'top',    name: '하트 티셔츠', src: 'assets/items/girl/top-heart.svg' },
     { id: 'g-stripe', theme: 'girl', slot: 'top',    name: '노랑 줄무늬', src: 'assets/items/girl/top-stripe.svg' },
     { id: 'g-skirt',  theme: 'girl', slot: 'bottom', name: '분홍 치마', src: 'assets/items/girl/bottom-skirt.svg' },
     { id: 'g-shorts', theme: 'girl', slot: 'bottom', name: '파랑 반바지', src: 'assets/items/girl/bottom-shorts.svg' },
     { id: 'g-polka',  theme: 'girl', slot: 'dress',  name: '물방울 원피스', src: 'assets/items/girl/dress-polka.svg' },
+    { id: 'g-sunny',   theme: 'girl', slot: 'dress',  name: '노랑 원피스', src: 'assets/items/girl/dress-sunny.svg' },
     { id: 'g-shoes',  theme: 'girl', slot: 'shoes',  name: '빨간 구두', src: 'assets/items/girl/shoes-red.svg' },
     { id: 'g-balloon', theme: 'girl', slot: 'hand',  name: '하트 풍선', src: 'assets/items/girl/hand-balloon.svg', crop: [230, 70, 150] },
 
@@ -72,8 +75,10 @@ window.SUHYUN_DATA = {
     { id: 'b-short',  theme: 'boy', slot: 'hair',   name: '짧은 머리', src: 'assets/items/boy/hair-short.svg' },
     { id: 'b-spiky',  theme: 'boy', slot: 'hair',   name: '뾰족 머리', src: 'assets/items/boy/hair-spiky.svg' },
     { id: 'b-cap',    theme: 'boy', slot: 'hat',    name: '파랑 모자', src: 'assets/items/boy/hat-cap.svg' },
+    { id: 'b-beanie',  theme: 'boy', slot: 'hat',    name: '털모자',   src: 'assets/items/boy/hat-beanie.svg' },
     { id: 'b-star',   theme: 'boy', slot: 'top',    name: '별 티셔츠', src: 'assets/items/boy/top-star.svg' },
     { id: 'b-stripe', theme: 'boy', slot: 'top',    name: '초록 줄무늬', src: 'assets/items/boy/top-stripe.svg' },
+    { id: 'b-hero',    theme: 'boy', slot: 'top',    name: '번개 티셔츠', src: 'assets/items/boy/top-hero.svg' },
     { id: 'b-jeans',  theme: 'boy', slot: 'bottom', name: '청바지',   src: 'assets/items/boy/bottom-jeans.svg' },
     { id: 'b-shorts', theme: 'boy', slot: 'bottom', name: '주황 반바지', src: 'assets/items/boy/bottom-shorts.svg' },
     { id: 'b-sneaker', theme: 'boy', slot: 'shoes', name: '운동화',   src: 'assets/items/boy/shoes-sneaker.svg' },
@@ -85,9 +90,11 @@ window.SUHYUN_DATA = {
     { id: 'pr-pink',   theme: 'princess', slot: 'dress', name: '분홍 드레스', src: 'assets/items/princess/dress-pink.svg' },
     { id: 'pr-lilac',  theme: 'princess', slot: 'dress', name: '보라 드레스', src: 'assets/items/princess/dress-lilac.svg' },
     { id: 'pr-blue',   theme: 'princess', slot: 'dress', name: '하늘 드레스', src: 'assets/items/princess/dress-blue.svg' },
+    { id: 'pr-yellow', theme: 'princess', slot: 'dress', name: '노랑 드레스', src: 'assets/items/princess/dress-yellow.svg' },
     { id: 'pr-glass',  theme: 'princess', slot: 'shoes', name: '유리 구두', src: 'assets/items/princess/shoes-glass.svg' },
     { id: 'pr-wings',  theme: 'princess', slot: 'back',  name: '요정 날개', src: 'assets/items/princess/back-wings.svg' },
     { id: 'pr-wand',   theme: 'princess', slot: 'hand',  name: '별 지팡이', src: 'assets/items/princess/hand-wand.svg', crop: [250, 200, 150] },
+    { id: 'pr-pearls', theme: 'princess', slot: 'neck',  name: '진주 목걸이', src: 'assets/items/princess/neck-pearls.svg', crop: [140, 180, 130] },
 
     // ---- 왕자 ----
     { id: 'pc-hair',   theme: 'prince', slot: 'hair',   name: '금발 머리', src: 'assets/items/prince/hair-gold.svg' },
@@ -98,16 +105,20 @@ window.SUHYUN_DATA = {
     { id: 'pc-boots',  theme: 'prince', slot: 'shoes',  name: '긴 장화',   src: 'assets/items/prince/shoes-boots.svg' },
     { id: 'pc-cape',   theme: 'prince', slot: 'back',   name: '빨간 망토', src: 'assets/items/prince/back-cape.svg' },
     { id: 'pc-scepter', theme: 'prince', slot: 'hand',  name: '왕의 지팡이', src: 'assets/items/prince/hand-scepter.svg', crop: [250, 200, 130] },
+    { id: 'pc-sword',   theme: 'prince', slot: 'hand',   name: '멋진 칼',   src: 'assets/items/prince/hand-sword.svg', crop: [200, 180, 200] },
+    { id: 'pc-bowtie',  theme: 'prince', slot: 'neck',   name: '나비넥타이', src: 'assets/items/prince/neck-bowtie.svg', crop: [140, 180, 130] },
 
     // ---- 크리스마스 ----
     { id: 'x-santa',   theme: 'christmas', slot: 'hat',    name: '산타 모자', src: 'assets/items/christmas/hat-santa.svg' },
     { id: 'x-antlers', theme: 'christmas', slot: 'hat',    name: '루돌프 뿔', src: 'assets/items/christmas/hat-antlers.svg' },
+    { id: 'x-elf',     theme: 'christmas', slot: 'hat',    name: '요정 모자', src: 'assets/items/christmas/hat-elf.svg' },
     { id: 'x-sweater', theme: 'christmas', slot: 'top',    name: '눈꽃 스웨터', src: 'assets/items/christmas/top-sweater.svg' },
     { id: 'x-dress',   theme: 'christmas', slot: 'dress',  name: '산타 원피스', src: 'assets/items/christmas/dress-santa.svg' },
     { id: 'x-pants',   theme: 'christmas', slot: 'bottom', name: '빨간 바지', src: 'assets/items/christmas/bottom-pants.svg' },
     { id: 'x-boots',   theme: 'christmas', slot: 'shoes',  name: '산타 장화', src: 'assets/items/christmas/shoes-boots.svg' },
     { id: 'x-scarf',   theme: 'christmas', slot: 'neck',   name: '목도리',   src: 'assets/items/christmas/neck-scarf.svg' },
     { id: 'x-cane',    theme: 'christmas', slot: 'hand',   name: '사탕 지팡이', src: 'assets/items/christmas/hand-cane.svg', crop: [230, 220, 130] },
-    { id: 'x-gift',    theme: 'christmas', slot: 'hand',   name: '선물 상자', src: 'assets/items/christmas/hand-gift.svg', crop: [235, 310, 110] }
+    { id: 'x-gift',    theme: 'christmas', slot: 'hand',   name: '선물 상자', src: 'assets/items/christmas/hand-gift.svg', crop: [235, 310, 110] },
+    { id: 'x-tree',    theme: 'christmas', slot: 'hand',   name: '미니 트리', src: 'assets/items/christmas/hand-tree.svg', crop: [230, 270, 130] }
   ]
 };
