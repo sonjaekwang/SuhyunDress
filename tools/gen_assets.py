@@ -788,6 +788,156 @@ write(JB + 'dress-mechanic.svg', mech)
 wr = P('M268 350 L280 358 L322 290 L310 282 Z', '#E4ECF6') + C(316, 278, 17, '#E4ECF6') + P('M306 264 L316 280 L328 266 Z', '#FFFFFF', 3) + hl('M276 352 L308 296', 3)
 write(JB + 'hand-wrench.svg', svg(wr))
 
+# ------------------------------------------------------------------ 7차 추가: 신발 · 악세사리(머리 장식, 목걸이, 손에 드는 것)
+def E(cx, cy, rx, ry, fill, sw=4):
+    return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{fill}" stroke="{INK}" stroke-width="{sw}"/>'
+def lp(d, col, w):  # 윤곽선이 있는 굵은 선(끈, 막대)
+    return L(d, INK, w + 6) + L(d, col, w)
+def qpt(p0, p1, p2, t):
+    return ((1-t)**2*p0[0] + 2*(1-t)*t*p1[0] + t*t*p2[0], (1-t)**2*p0[1] + 2*(1-t)*t*p1[1] + t*t*p2[1])
+def dual(left):
+    return svg(left + mirror(left))
+
+# ---- 신발 ----
+LB2 = 'M162 556 H202 V600 Q202 613 190 613 H150 Q141 613 143 602 Q148 590 162 586 Z'
+SOLE = 'M143 602 H200 V608 Q200 613 190 613 H150 Q141 613 143 602 Z'
+# 보라 구두 (끈 + 단추)
+mary = P(LSHOE, '#B28CF0') + P(SOLE, '#FFFFFF', 3) + P('M163 576 H200 V586 H163 Z', '#FFFFFF', 3.5) + C(181, 581, 3.2, '#B28CF0', 2) + hl('M150 594 L156 590', 3.5)
+write(G + 'shoes-mary.svg', dual(mary))
+# 롤러스케이트
+def roller(color):
+    s = P(LB2.replace('M162 556', 'M162 566').replace('V600', 'V600'), color) + P(SOLE, '#FFFFFF', 3) + P('M141 613 H202 V618 H141 Z', '#6B5B8C', 3)
+    s += L('M170 572 L192 578', '#fff', 3.5) + L('M168 582 L192 588', '#fff', 3.5) + hl('M166 592 L166 602', 3)
+    s += C(156, 626, 8, '#FFFFFF', 3.5) + C(156, 626, 2.5, color, 0) + C(189, 626, 8, '#FFFFFF', 3.5) + C(189, 626, 2.5, color, 0)
+    return dual(s)
+write(G + 'shoes-roller.svg', roller('#FF7AA8'))
+write(B + 'shoes-roller.svg', roller('#4FA3F7'))
+# 하이탑 운동화
+hit = P(LB2, '#E0463F') + P(SOLE, '#FFFFFF', 3) + C(182, 570, 8.5, '#FFFFFF', 3) + P(star(182, 570, 5.5, 2.4), '#E0463F', 1.5)
+hit += L('M168 586 L192 592', '#fff', 3.5) + L('M166 596 L192 600', '#fff', 3.5) + hl('M168 562 L168 576', 3)
+write(B + 'shoes-hightop.svg', dual(hit))
+# 별 부츠
+sb = P(LB2, '#FFB6D9') + P('M156 548 H208 V564 H156 Z', '#FFFFFF', 4) + P(star(184, 580, 9, 4), '#FFE266', 2.5) + P(SOLE, '#FF7AA8', 3) + hl('M168 570 L168 588', 3)
+write(PR + 'shoes-starboot.svg', dual(sb))
+# 금색 구두
+gold = P(LSHOE, '#FFC83D') + P(SOLE, '#FFFFFF', 3) + P('M158 580 H186 V592 H158 Z', '#FFE9A8', 3) + L('M172 580 V592', INK, 2.5) + hl('M150 596 L156 592', 3.5)
+write(PC + 'shoes-gold.svg', dual(gold))
+# 눈 장화
+snow_b = P(LB2, '#8CCBF7') + P('M156 540 H208 V560 H156 Z', '#FFFFFF', 4) + L('M166 572 H198', '#fff', 4, 'opacity=".8"') + P(SOLE, '#FFFFFF', 3) + hl('M168 566 L168 588', 3.5)
+write(X + 'shoes-snow.svg', dual(snow_b))
+# 버선 (코가 위로 올라간 흰 양말)
+BS = 'M166 568 H200 V602 Q200 613 190 613 H148 Q134 613 132 600 Q131 592 140 584 Q146 592 154 592 Q162 590 166 584 Z'
+bs = P(BS, '#FFFFFF') + shade('M148 604 H200 V610 Q200 613 190 613 H148 Q140 613 138 606 Z', .12) + P('M166 568 H200 V578 H166 Z', '#FF9BC0', 3.5) + L('M150 598 Q158 592 166 592', INK, 2.5, 'opacity=".4"')
+write(H + 'shoes-beoseon.svg', dual(bs))
+# 호박 신발
+pk = P(LSHOE, '#FF9B3D') + P(SOLE, '#4FC08D', 3) + L('M160 582 Q154 596 160 606', INK, 3, 'opacity=".3"') + L('M176 578 Q172 594 176 606', INK, 3, 'opacity=".3"') + P('M180 572 H188 V580 H180 Z', '#4FC08D', 3) + hl('M150 596 L156 592', 3.5)
+write(HW + 'shoes-pumpkin.svg', dual(pk))
+# 토끼 슬리퍼
+bunny_s = P('M148 566 Q136 530 152 524 Q166 532 162 566 Z', '#FFFFFF') + P('M150 558 Q144 538 152 534 Q158 542 156 558 Z', '#FFB6D9', 2.5)
+bunny_s += P(LSHOE, '#FFFFFF') + P(SOLE, '#FFB6D9', 3) + C(157, 598, 3.5, '#FFB6D9', 2.5) + hl('M166 580 L166 592', 3.5)
+write(AN + 'shoes-bunny.svg', dual(bunny_s))
+# 곰 발 슬리퍼
+bear_s = P(LSHOE, '#C98F63') + P(SOLE, '#EEC19A', 3) + E(158, 600, 8, 5.5, '#EEC19A', 2.5) + C(148, 592, 3.4, '#EEC19A', 2.2) + C(156, 588, 3.4, '#EEC19A', 2.2) + C(165, 589, 3.4, '#EEC19A', 2.2) + hl('M170 578 L170 590', 3.5)
+write(AN + 'shoes-bear.svg', dual(bear_s))
+# 병원 신발 (흰 크록스)
+clog = P(LSHOE, '#FFFFFF') + P('M163 576 H200 V588 H163 Z', '#8CCBF7', 3.5) + P(SOLE, '#E4ECF6', 3) + ''.join(C(x, 600, 2.6, INK, 0) for x in (152, 160, 168)) + hl('M148 596 L154 592', 3.5)
+write(JB + 'shoes-clog.svg', dual(clog))
+# 안전화
+saf = P(LB2, '#D9A441') + P('M162 546 H202 V558 H162 Z', '#8B5A3C', 3.5) + P('M143 602 Q148 590 162 586 L174 596 V612 H150 Q141 613 143 602 Z', '#C9D2DE', 3.5) + L('M170 566 L192 572', '#fff', 3.5) + L('M168 576 L192 582', '#fff', 3.5) + P(SOLE, '#6B4A34', 3)
+write(JB + 'shoes-safety.svg', dual(saf))
+
+# ---- 머리 장식 (hat 부위) ----
+# 하트 머리띠
+band = lp('M138 116 C132 42 268 42 262 116', '#FF7AA8', 7)
+write(G + 'hat-headband.svg', svg(band + heart(200, 62, 12, '#FFFFFF') + heart(160, 74, 8, '#FFD45E') + heart(240, 74, 8, '#FFD45E')))
+# 밀짚모자
+straw = P('M92 102 Q200 66 308 102 Q304 126 200 130 Q96 126 92 102 Z', '#F2D08B') + P('M140 100 C134 38 266 38 260 100 Z', '#F2D08B')
+straw += L('M150 70 Q200 56 250 70', INK, 3, 'opacity=".2"') + L('M146 84 Q200 72 254 84', INK, 3, 'opacity=".2"') + hl('M152 80 Q164 56 196 50')
+straw += P('M140 90 H260 L262 104 Q200 112 138 104 Z', '#FF7AA8') + bowshape(252, 100, '#FF7AA8', '#E0457F', .65)
+write(G + 'hat-sunhat.svg', svg(straw))
+# 벙거지
+bucket = P('M118 98 Q200 82 282 98 Q292 114 272 118 Q200 126 128 118 Q108 114 118 98 Z', '#3FA877') + P('M138 100 C134 50 266 50 262 100 Z', '#7BCB8A')
+bucket += hl('M150 80 Q164 62 194 58') + L('M138 92 Q200 104 262 92', INK, 3, 'opacity=".3"') + L('M126 110 Q200 120 274 110', '#fff', 3, 'opacity=".5"')
+write(B + 'hat-bucket.svg', svg(bucket))
+# 자전거 헬멧
+hel = P('M130 108 C124 38 276 38 270 108 Q200 96 130 108 Z', '#FFD45E') + ''.join(L(d, '#fff', 6, 'opacity=".9"') for d in ('M170 98 C166 82 176 70 192 64', 'M200 98 V64', 'M230 98 C234 82 224 70 208 64'))
+hel += L('M150 106 L144 146', INK, 4) + L('M250 106 L256 146', INK, 4) + C(145, 138, 4, '#E0463F', 2.5) + C(255, 138, 4, '#E0463F', 2.5) + hl('M142 84 Q148 62 166 52', 4)
+write(B + 'hat-helmet.svg', svg(hel))
+# 진주 머리띠
+pt = ''
+for i in range(10):
+    x, y = qpt((138, 108), (200, 36), (262, 108), i / 9)
+    pt += C(round(x, 1), round(y, 1), 6.5, '#FFFFFF', 3)
+write(PR + 'hat-pearlband.svg', svg(L('M138 108 Q200 36 262 108', INK, 5) + pt + P(f'M200 52 L210 62 L200 76 L190 62 Z', '#FF9BC0', 3)))
+# 실크 모자
+silk = P('M126 94 Q200 74 274 94 Q274 108 200 110 Q126 108 126 94 Z', '#4B4F9C') + P('M150 92 V30 Q200 20 250 30 V92 Z', '#4B4F9C') + P('M150 72 H250 V92 H150 Z', '#FFC83D') + hl('M160 40 L160 64', 4)
+write(PC + 'hat-silk.svg', svg(silk))
+# 귀마개
+earm = lp('M130 132 C124 46 276 46 270 132', '#FFFFFF', 7)
+for sx in (126, 274):
+    earm += C(sx, 140, 20, '#E0463F') + C(sx, 140, 11, '#FF8A80', 3)
+write(X + 'hat-earmuff.svg', svg(earm))
+# 눈꽃 머리띠
+def flake(cx, cy, r):
+    a = ''.join(f'M{cx} {cy} l{r*math.cos(math.radians(t)):.1f} {r*math.sin(math.radians(t)):.1f} ' for t in (0, 60, 120, 180, 240, 300))
+    return L(a, INK, 9) + L(a, '#FFFFFF', 4.5) + C(cx, cy, 3.5, '#FFFFFF', 2)
+write(X + 'hat-flake.svg', svg(lp('M138 116 C132 42 268 42 262 116', '#8CCBF7', 7) + flake(200, 58, 15) + flake(158, 76, 10) + flake(242, 76, 10)))
+# 아얌
+ay = P('M136 108 C130 50 270 50 264 108 Z', '#D8467A') + P('M126 98 Q200 76 274 98 Q286 118 268 122 Q200 110 132 122 Q114 118 126 98 Z', '#3A3050') + hl('M148 76 Q164 58 192 54')
+ay += C(200, 72, 7, '#FFD45E', 3) + C(172, 80, 4.5, '#FFD45E', 2.5) + C(228, 80, 4.5, '#FFD45E', 2.5) + L('M140 106 Q200 94 260 106', '#fff', 3, 'opacity=".4"')
+write(H + 'hat-ayam.svg', svg(ay))
+# 호박 모자
+pm = E(160, 76, 34, 36, '#FF9B3D') + E(240, 76, 34, 36, '#FF9B3D') + E(200, 74, 40, 40, '#FFB45E') + L('M200 36 Q188 74 200 112', INK, 3, 'opacity=".3"')
+pm += L('M168 44 Q150 76 170 108', INK, 3, 'opacity=".25"') + L('M232 44 Q250 76 230 108', INK, 3, 'opacity=".25"') + P('M194 38 Q194 18 212 14 L216 24 Q206 28 208 40 Z', '#4FC08D', 3.5) + hl('M176 54 Q164 66 168 84', 4)
+write(HW + 'hat-pumpkin.svg', svg(pm))
+# 수면 안대 (이마 위로 올림)
+mask = lp('M134 112 Q140 92 164 96', '#B28CF0', 5) + lp('M266 112 Q260 92 236 96', '#B28CF0', 5) + E(200, 96, 42, 19, '#B28CF0')
+mask += L('M176 98 Q184 106 192 98', INK, 3.5) + L('M208 98 Q216 106 224 98', INK, 3.5) + P(star(160, 88, 4.5, 2), '#FFE266', 1.5) + P(star(240, 88, 4.5, 2), '#FFE266', 1.5) + hl('M170 86 Q186 80 204 80', 4)
+write(AN + 'hat-eyemask.svg', svg(mask))
+# 선장 모자
+cp = P('M134 96 C130 48 270 48 266 96 Z', '#FFFFFF') + P('M140 100 Q200 120 260 100 Q256 122 200 124 Q144 122 140 100 Z', '#3B4F9C') + P('M132 84 Q200 98 268 84 L270 100 Q200 114 130 100 Z', '#3B4F9C') + P(star(200, 68, 10, 4.5), '#FFC83D', 2.5) + hl('M148 74 Q162 56 188 52')
+write(JB + 'hat-captain.svg', svg(cp))
+
+# ---- 목걸이 (neck 부위) ----
+lei = ''
+for i in range(7):
+    x, y = qpt((164, 204), (200, 268), (236, 204), i / 6)
+    lei += flower(round(x), round(y), 8, '#FF9BC0' if i % 2 == 0 else '#FFFFFF', '#FFD45E')
+write(G + 'neck-lei.svg', svg(lei))
+write(B + 'neck-medal.svg', svg(lp('M170 198 L200 250 L230 198', '#E0463F', 9) + C(200, 268, 17, '#FFD45E') + C(200, 268, 10.5, '#FFC83D', 2.5) + P(star(200, 268, 7, 3), '#FFFFFF', 1.5) + hl('M188 258 Q190 254 194 252', 3)))
+write(PR + 'neck-gem.svg', svg(L('M166 204 Q200 252 234 204', '#FFC83D', 3.5) + P('M200 244 L214 260 L200 284 L186 260 Z', '#FF9BC0') + L('M200 244 V284', INK, 2, 'opacity=".25"') + hl('M192 256 L196 252', 3) + C(200, 244, 4, '#FFC83D', 2.5)))
+write(PC + 'neck-chain.svg', svg(L('M162 204 Q200 266 238 204', INK, 9) + L('M162 204 Q200 266 238 204', '#FFC83D', 4.5, 'stroke-dasharray="6 4"') + C(200, 262, 14, '#FFC83D') + C(200, 262, 7.5, '#4FA3F7', 2.5) + hl('M193 255 L196 252', 3)))
+write(X + 'neck-bell.svg', svg(P('M164 196 Q200 218 236 196 L236 208 Q200 230 164 208 Z', '#E0463F') + C(200, 238, 13, '#FFC83D') + L('M190 242 H210', INK, 3) + C(200, 226, 3.5, '#FFE08A', 2.5) + hl('M192 230 Q190 236 193 240', 3) + P('M214 218 q8 -10 18 -4 q-4 10 -14 10 Z', '#2E9E6B', 3) + C(222, 222, 3, '#E0463F', 1.5)))
+bat_n = P('M164 198 Q200 220 236 198 L236 208 Q200 230 164 208 Z', '#2B2540') + P('M200 240 Q186 228 168 236 Q174 242 176 250 Q184 244 190 252 Q196 246 200 256 Q204 246 210 252 Q216 244 224 250 Q226 242 232 236 Q214 228 200 240 Z', '#9B74E8') + C(194, 243, 2, '#fff', 0) + C(206, 243, 2, '#fff', 0)
+write(HW + 'neck-bat.svg', svg(bat_n))
+write(AN + 'neck-moon.svg', svg(L('M166 204 Q200 252 234 204', '#FFD45E', 3.5) + crescent(200, 262, 15, '#FFD45E') + P(star(222, 268, 6, 2.6), '#FFFFFF', 2) + hl('M192 254 Q188 262 192 270', 3)))
+tie = P('M190 206 H210 L214 222 H186 Z', '#E0463F') + P('M187 222 H213 L222 304 L200 326 L178 304 Z', '#E0463F') + L('M184 252 L216 246', '#fff', 5, 'opacity=".8"') + L('M182 276 L218 270', '#fff', 5, 'opacity=".8"') + hl('M192 232 L190 290', 3.5)
+write(JB + 'neck-tie.svg', svg(tie))
+
+# ---- 손에 드는 것 (hand 부위, 오른손 (270,352)) ----
+def lollipop(candy, swirl):
+    s = lp('M270 356 L304 266', '#FFFFFF', 5) + C(312, 244, 25, candy)
+    s += L('M312 244 m0 0 a4 4 0 0 1 8 0 a9 9 0 0 1 -18 0 a15 15 0 0 1 30 0', swirl, 4) + hl('M296 232 Q300 224 308 221', 4)
+    return svg(s)
+write(G + 'hand-lollipop.svg', lollipop('#FF7AA8', '#FFFFFF'))
+write(HW + 'hand-lollipop.svg', lollipop('#9B74E8', '#FF9B3D'))
+ice = P('M254 318 H286 L270 362 Z', '#E8B070') + L('M258 326 L278 346', INK, 2.5, 'opacity=".3"') + L('M282 326 L262 346', INK, 2.5, 'opacity=".3"') + C(270, 306, 21, '#FFB6D9') + C(270, 286, 16, '#9BE3C8') + C(270, 268, 6, '#E0463F', 2.5) + hl('M256 298 Q256 290 262 286', 4)
+write(G + 'hand-icecream.svg', svg(ice))
+rock = P('M274 336 L254 362 L276 352 Z', '#E0463F') + P('M308 336 L328 362 L306 352 Z', '#E0463F') + P('M291 246 Q316 282 308 340 H274 Q266 282 291 246 Z', '#E4ECF6') + P('M291 246 Q306 266 310 284 H272 Q276 266 291 246 Z', '#E0463F') + C(291, 306, 10, '#8CCBF7') + P('M280 340 Q291 376 302 340 Z', '#FF9B3D') + hl('M279 302 Q277 318 280 328', 4)
+write(B + 'hand-rocket.svg', svg(rock))
+mir = lp('M270 358 L296 296', '#FF9BC0', 6) + C(306, 268, 27, '#FF9BC0') + C(306, 268, 18, '#DFF3FF', 3) + hl('M296 260 Q298 254 304 252', 4) + P(star(306, 238, 6, 2.6), '#FFFFFF', 1.5)
+write(PR + 'hand-mirror.svg', svg(mir))
+trum = P('M262 346 H316 V358 H262 Z', '#FFC83D') + P('M316 338 L348 318 V386 L316 366 Z', '#FFC83D') + P('M254 347 H264 V357 H254 Z', '#FFE08A', 3) + ''.join(P(f'M{x} 332 h8 v14 h-8 Z', '#FFE08A', 3) for x in (278, 292, 304)) + hl('M268 350 H308', 3.5)
+write(PC + 'hand-trumpet.svg', svg(f'<g transform="rotate(-38 270 352)">{trum}</g>'))
+stock = P('M262 346 H300 V392 Q300 410 322 414 Q338 424 322 436 Q286 444 268 420 Q262 404 262 346 Z', '#E0463F') + P('M318 414 Q338 424 322 436 Q312 440 304 436 Q316 430 318 414 Z', '#FFFFFF', 3) + P('M258 330 H304 V350 H258 Z', '#FFFFFF') + L('M268 372 H298', '#fff', 5, 'opacity=".8"') + L('M270 388 H298', '#fff', 5, 'opacity=".8"') + hl('M268 356 V400', 3.5)
+write(X + 'hand-stocking.svg', svg(stock))
+lant = lp('M270 362 L330 256', '#8B5A3C', 5) + L('M330 256 V282', INK, 3) + P('M306 286 H354 Q362 322 354 356 H306 Q298 322 306 286 Z', '#E0463F') + P('M304 280 H356 V292 H304 Z', '#3F6FD0') + P('M304 350 H356 V362 H304 Z', '#3F6FD0') + E(330, 322, 11, 18, '#FFE9A8', 3) + L('M330 362 V384', '#FFD45E', 4) + C(330, 388, 4.5, '#FFD45E', 2.5)
+write(H + 'hand-lantern.svg', svg(lant))
+milk = lp('M308 334 Q332 334 328 354 Q324 370 306 368', '#8CCBF7', 5) + P('M262 322 H308 V372 Q308 384 296 384 H274 Q262 384 262 372 Z', '#8CCBF7') + E(285, 322, 23, 7, '#FFFFFF') + P(star(285, 354, 9, 4), '#FFFFFF', 2) + hl('M270 336 V368', 3.5)
+write(AN + 'hand-milk.svg', svg(milk))
+lad = lp('M270 358 L316 272', '#C9D2DE', 6) + C(328, 252, 19, '#C9D2DE') + C(328, 252, 11, '#9AA7BA', 2.5) + hl('M314 242 Q318 236 324 234', 3.5)
+write(JB + 'hand-ladle.svg', svg(lad))
+
 # ------------------------------------------------------------------ backdrops (tiles)
 def tile(shapes, bg, name):
     write(f'backdrops/{name}.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160"><rect width="160" height="160" fill="{bg}"/>{shapes}</svg>\n')
