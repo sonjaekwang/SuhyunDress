@@ -938,6 +938,80 @@ write(AN + 'hand-milk.svg', svg(milk))
 lad = lp('M270 358 L316 272', '#C9D2DE', 6) + C(328, 252, 19, '#C9D2DE') + C(328, 252, 11, '#9AA7BA', 2.5) + hl('M314 242 Q318 236 324 234', 3.5)
 write(JB + 'hand-ladle.svg', svg(lad))
 
+# ------------------------------------------------------------------ 8차 추가: 머리 모양
+BANGS_STRAIGHT = 'M128 150 C118 86 156 60 200 60 C244 60 282 86 272 150 L260 150 C258 132 254 120 248 112 Q200 124 152 112 C146 120 142 132 140 150 Z'
+def whair(folder, name, front, back=None):
+    write(folder + f'hair-{name}.svg', svg(front))
+    if back:
+        write(folder + f'hair-{name}-back.svg', svg(back))
+
+def h_bob(color):
+    return P(BANGS_STRAIGHT, color) + hl(HAIR_HL), P('M122 128 C108 170 112 206 132 222 Q200 236 268 222 C288 206 292 170 278 128 Z', color)
+
+def h_braid(color, tie):
+    one = sil([('e', 114, 164, 20, 22), ('e', 110, 196, 19, 21), ('e', 106, 228, 18, 20), ('e', 104, 258, 16, 18), ('e', 104, 282, 13, 14)], color, 8)
+    one += ''.join(L(f'M{x-10} {y-6} L{x+10} {y+8}', INK, 3, 'opacity=".25"') for x, y in ((114, 164), (110, 196), (106, 228), (104, 258)))
+    one += C(104, 296, 8, tie, 3)
+    return P(HAIR_FRONT['bangs'], color) + hl(HAIR_HL), one + mirror(one)
+
+def h_ponytail(color, tie):
+    tail = P('M262 96 C306 84 332 128 322 186 C316 226 296 258 270 272 C288 236 282 206 270 176 C262 150 262 120 262 96 Z', color) + L('M300 120 Q314 150 306 190', '#fff', 5, 'opacity=".55"')
+    return P(HAIR_FRONT['bangs'], color) + hl(HAIR_HL) + C(266, 98, 11, tie), tail
+
+def h_wavy(color):
+    back = P('M122 128 C96 190 108 230 98 262 Q112 294 138 278 Q164 304 200 286 Q236 304 262 278 Q288 294 302 262 C292 230 304 190 278 128 Z', color)
+    return P(HAIR_FRONT['bangs'], color) + hl(HAIR_HL) + L('M150 130 Q140 170 148 206', '#fff', 4, 'opacity=".35"'), back
+
+def h_pigtails(color, tie):
+    one = P('M140 98 C104 62 56 84 62 140 C66 176 96 186 108 168 C98 146 112 122 144 116 Z', color) + L('M90 96 Q70 110 72 140', '#fff', 5, 'opacity=".55"')
+    return P(HAIR_FRONT['bangs'], color) + hl(HAIR_HL) + C(138, 104, 9, tie) + C(262, 104, 9, tie), one + mirror(one)
+
+def h_afro(color):
+    sh = [('e', 200, 120, 92, 80)]
+    for a in range(-200, 21, 24):
+        sh.append(('c', round(200 + 86 * math.cos(math.radians(a))), round(122 + 80 * math.sin(math.radians(a))), 28))
+    sh += [('c', 112, 176, 26), ('c', 288, 176, 26)]
+    return P(HAIR_FRONT['short'], color) + hl(HAIR_HL), sil(sh, color, 8)
+
+def h_bunbun(color, tie):
+    return C(150, 58, 25, color) + C(250, 58, 25, color) + P(HAIR_FRONT['bangs'], color) + hl(HAIR_HL) + hl('M138 50 Q144 42 154 40', 4) + hl('M238 50 Q244 42 254 40', 4) + L('M150 80 Q150 88 150 90', tie, 1) + C(150, 82, 7, tie) + C(250, 82, 7, tie)
+
+def h_mohawk(color):
+    crest = P('M176 100 C170 72 176 46 186 22 C192 40 196 44 200 24 C204 44 208 40 214 22 C224 46 230 72 224 100 Z', color)
+    return P(HAIR_FRONT['short'], color) + crest + hl('M184 60 L190 40', 4) + hl(HAIR_HL)
+
+def h_quiff(color):
+    return P('M130 148 C114 90 134 38 186 30 C242 22 284 66 270 148 C264 122 254 104 238 100 C226 90 190 80 164 90 C146 100 136 124 130 148 Z', color) + hl('M150 70 Q166 44 204 40') + L('M214 48 Q238 54 246 76', INK, 3, 'opacity=".25"')
+
+def h_bowl(color):
+    return P(BANGS_STRAIGHT, color) + hl(HAIR_HL)
+
+def h_bun_high(color):
+    return C(200, 48, 26, color) + P(HAIR_FRONT['bangs'], color) + hl(HAIR_HL) + hl('M186 38 Q192 30 202 29', 4) + L('M182 68 Q200 80 218 68', '#FFC83D', 9)
+
+# 여자
+f, b = h_bob('#2F2445');   whair(G, 'bob', f, b)
+f, b = h_braid('#C9783D', '#FF7AA8'); whair(G, 'braid', f, b)
+f, b = h_ponytail('#5A3E2B', '#FF7AA8'); whair(G, 'ponytail', f, b)
+f, b = h_wavy('#D9822B'); whair(G, 'wavy', f, b)
+f, b = h_pigtails('#2B2540', '#FF7AA8'); whair(G, 'pigtails', f, b)
+whair(G, 'bunbun', h_bunbun('#5A3E2B', '#FF7AA8'))
+f, b = h_afro('#3B2A24'); whair(G, 'afro', f, b)
+# 남자
+whair(B, 'mohawk', h_mohawk('#3F96EE'))
+whair(B, 'quiff', h_quiff('#4B3425'))
+whair(B, 'bowl', h_bowl('#2B2540'))
+# 공주·왕자
+f, b = h_braid('#F3BE45', '#FF9BC0'); whair(PR, 'braid', f, b)
+whair(PR, 'bun', h_bun_high('#F3BE45'))
+f, b = h_bob('#F3BE45'); whair(PC, 'bob', f, b)
+whair(PC, 'quiff', h_quiff('#F3BE45'))
+# 한복·할로윈·동물
+f, b = h_braid('#2B2540', '#E0457F'); whair(H, 'braid', f, b)
+f, b = h_bob('#2B2540'); whair(HW, 'bob', f, b)
+whair(HW, 'mohawk', h_mohawk('#FF9B3D'))
+whair(AN, 'bunbun', h_bunbun('#D9B27C', '#FFFFFF'))
+
 # ------------------------------------------------------------------ backdrops (tiles)
 def tile(shapes, bg, name):
     write(f'backdrops/{name}.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160"><rect width="160" height="160" fill="{bg}"/>{shapes}</svg>\n')
