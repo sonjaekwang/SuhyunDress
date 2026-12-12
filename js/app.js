@@ -442,7 +442,23 @@
     return div;
   }
   const dateLabel = (t) => { const d = new Date(t); return `${d.getMonth() + 1}월 ${d.getDate()}일`; };
-  const perPage = () => (matchMedia('(max-width: 700px)').matches ? 4 : 6);
+  /* 한 번에 보는 개수: 앨범 칸의 실제 크기에 맞춰 가로·세로 칸 수를 계산해요 (1 크게 · 2 보통 · 3 작게) */
+  const AVKEY = 'suhyun-dress-albumview-v1';
+  let dens = 2;
+  try { const v = +localStorage.getItem(AVKEY); if (v === 1 || v === 2 || v === 3) dens = v; } catch (e) { /* 괜찮아요 */ }
+  let albumN = 6;
+  function albumGrid() {
+    const box = $('#book-pages'), W = box.clientWidth, H = box.clientHeight;
+    if (!W || !H) return { cols: 3, rows: 2, gap: 12, px: 16, py: 12 };
+    const narrow = innerWidth <= 700;
+    const gap = dens === 3 ? (narrow ? 6 : 10) : (narrow ? 10 : 16), px = narrow ? 10 : 20, py = narrow ? 10 : 16;
+    const cap = { 1: 28, 2: 24, 3: 20 }[dens];
+    const rows = Math.max(1, Math.min({ 1: 2, 2: 3, 3: 4 }[dens], Math.floor((H - 2 * py + gap) / ({ 1: 150, 2: 112, 3: 84 }[dens] + gap))));
+    const cellH = (H - 2 * py - (rows - 1) * gap) / rows;
+    const cardW = Math.max(40, (cellH - cap) * 4 / 7);
+    const cols = Math.max(1, Math.floor((W - 2 * px + gap) / (cardW + gap)));
+    return { cols, rows, gap, px, py };
+  }
   const wornNames = (e) => Object.values(e.worn).map((id) => itemById[id] && itemById[id].name).filter(Boolean).join(', ');
 
   let pageNow = 0;
@@ -457,10 +473,16 @@
       pages.appendChild(empty);
       return;
     }
-    const n = perPage(), total = Math.ceil(album.length / n);
+    const g = albumGrid(), n = g.cols * g.rows, total = Math.ceil(album.length / n);
+    albumN = n;
+    $('#album').classList.remove('d1', 'd2', 'd3'); $('#album').classList.add('d' + dens);
+    document.querySelectorAll('#album-dens button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.d === dens));
     for (let p = 0; p < total; p++) {
       const pg = document.createElement('section');
-      pg.className = 'page cols' + (n === 4 ? '2' : '3');
+      pg.className = 'page';
+      pg.style.gridTemplateColumns = `repeat(${g.cols}, minmax(0, 1fr))`;
+      pg.style.gridTemplateRows = `repeat(${g.rows}, minmax(0, 1fr))`;
+      pg.style.gap = g.gap + 'px'; pg.style.padding = `${g.py}px ${g.px}px`;
       pg.setAttribute('aria-label', `${p + 1}쪽`);
       album.slice(p * n, p * n + n).forEach((e, k) => {
         const idx = p * n + k, th = themeById[e.theme];
@@ -497,9 +519,10 @@
     sfx.tap();
   }
   function openAlbum() {
-    sfx.tap(); renderAlbum(0);
+    sfx.tap();
     $('#album').style.setProperty('--accent', themeById[state.theme].color);
     openLayer('#album', '#album-close');
+    renderAlbum(0);
   }
 
   /* 크게 보기 */
@@ -634,7 +657,18 @@
       if (top.el.id === 'viewer') stepViewer(d); else if (top.el.id === 'album') goPage(d);
     }
   });
-  matchMedia('(max-width: 700px)').addEventListener('change', () => { if (!$('#album').hidden) renderAlbum(0); });
+  const rerenderAlbum = () => { if ($('#album').hidden) return; const first = pageNow * albumN; renderAlbum(Math.floor(first / (albumN || 1))); renderAlbumKeep(first); };
+  function renderAlbumKeep(first) { // 칸 수가 바뀌어도 보던 사진이 있는 쪽을 보여줘요
+    const pages = $('#book-pages'), n = albumN || 1, p = Math.floor(first / n);
+    pageNow = Math.min(p, Math.max(0, pages.querySelectorAll('.page').length - 1));
+    pages.scrollTo({ left: pageNow * pages.clientWidth, behavior: 'auto' }); markPage();
+  }
+  let resizeT;
+  addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(rerenderAlbum, 150); });
+  document.querySelectorAll('#album-dens button').forEach((b) => b.addEventListener('click', () => {
+    dens = +b.dataset.d; try { localStorage.setItem(AVKEY, String(dens)); } catch (e) { /* 괜찮아요 */ }
+    sfx.tap(); rerenderAlbum();
+  }));
   updateAlbumBadge();
   $('#btn-sound').addEventListener('click', () => {
     state.sound = !state.sound; save(); markControls();

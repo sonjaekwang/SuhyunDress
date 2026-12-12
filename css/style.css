@@ -221,7 +221,11 @@ h1 { margin: 0; font-weight: 400; font-size: clamp(22px, 3.2vw, 34px); letter-sp
 .book-head { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--accent-soft); border-bottom: 4px solid var(--ink); }
 .book-head h2 { margin: 0; font-weight: 400; font-size: 26px; }
 .book-count { font-size: 17px; opacity: .7; }
-.book-head .x { margin-left: auto; }
+.book-head .x { flex: none; }
+.dens { margin-left: auto; display: flex; gap: 4px; padding: 3px; background: #fff; border: 3px solid var(--ink); border-radius: 16px; }
+.dens button { height: 28px; padding: 0 10px; border-radius: 11px; font-size: 15px; line-height: 1; }
+.dens button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+@media (max-width: 700px) { .dens button { padding: 0 7px; font-size: 14px; } .book-head { gap: 8px; padding: 8px 10px; } .book-head h2 { white-space: nowrap; } }
 .book-pages {
   flex: 1; min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
   background-color: #F6F2FF;
@@ -250,7 +254,14 @@ h1 { margin: 0; font-weight: 400; font-size: clamp(22px, 3.2vw, 34px); letter-sp
 }
 .photo::before { left: -1px; top: -1px; clip-path: polygon(0 0, 100% 0, 0 100%); border-radius: 13px 0 0 0; }
 .photo::after { right: -1px; bottom: -1px; clip-path: polygon(100% 0, 100% 100%, 0 100%); border-radius: 0 0 13px 0; }
-.frame figcaption { margin-top: 8px; text-align: center; font-size: 16px; }
+.frame figcaption { margin-top: 8px; text-align: center; font-size: 16px; white-space: nowrap; }
+#album.d2 .photo { padding: 6px; border-radius: 13px; }
+#album.d2 .photo::before, #album.d2 .photo::after { width: 22px; height: 22px; }
+#album.d2 .frame figcaption { margin-top: 5px; font-size: 14px; }
+#album.d3 .photo { padding: 4px; border-width: 2.5px; border-radius: 10px; box-shadow: 2px 2px 0 var(--ink); }
+#album.d3 .photo::before, #album.d3 .photo::after { width: 16px; height: 16px; }
+#album.d3 .mini { border-radius: 6px; }
+#album.d3 .frame figcaption { margin-top: 3px; font-size: 12px; }
 
 .mini {
   position: relative; height: 100%; max-width: 100%; aspect-ratio: 4 / 7;
