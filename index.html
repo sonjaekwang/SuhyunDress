@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>수현이의 옷입히기</title>
+  <meta name="theme-color" content="#EFEAFB">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app" id="app" data-theme="girl">
+
+    <section class="stage-wrap" aria-label="옷 입히는 곳">
+      <h1 id="title">수현이의 옷입히기</h1>
+
+      <div class="stage" id="stage" role="img" aria-label="옷을 입은 캐릭터">
+        <div class="layers" id="layers"></div>
+        <div class="sparks" id="sparks" aria-hidden="true"></div>
+      </div>
+
+      <div class="controls">
+        <div class="group" id="chars" role="group" aria-label="캐릭터 고르기"></div>
+        <div class="group" id="tones" role="group" aria-label="피부색 고르기"></div>
+        <div class="group actions" role="group" aria-label="놀이 버튼">
+          <button type="button" class="act" id="btn-random" aria-label="랜덤으로 입히기"><span aria-hidden="true">🎲</span><b>랜덤</b></button>
+          <button type="button" class="act" id="btn-reset" aria-label="처음부터 다시"><span aria-hidden="true">🧹</span><b>처음부터</b></button>
+          <button type="button" class="act" id="btn-save" aria-label="사진으로 저장"><span aria-hidden="true">📷</span><b>저장</b></button>
+          <button type="button" class="act" id="btn-sound" aria-label="소리 켜고 끄기" aria-pressed="true"><span aria-hidden="true">🔊</span><b>소리</b></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tray" aria-label="옷장">
+      <nav class="themes" id="themes" role="tablist" aria-label="주제 고르기"></nav>
+      <div class="items" id="items" role="tabpanel"></div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="data/manifest.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

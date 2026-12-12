@@ -1,0 +1,113 @@
+/*
+  옷장 목록 (manifest)
+  새 옷을 추가할 때는 assets/items/<주제>/ 에 SVG(또는 PNG) 파일을 넣고,
+  아래 items 배열에 한 줄만 추가하면 됩니다. 자세한 방법은 docs/ADD_ITEM.md 참고.
+
+  - 모든 그림은 400 x 700 크기의 같은 캔버스에 그립니다. (그래서 겹치기만 하면 몸에 딱 맞아요)
+  - slot  : 어느 부위인지 (hair, hat, neck, top, dress, bottom, shoes, back, hand)
+  - theme : 어느 주제 탭에 보일지 (girl, boy, princess, prince, christmas)
+  - src   : 앞에 그려지는 그림.  back : (선택) 몸 뒤에 그려지는 그림 (뒷머리, 망토 등)
+  - crop  : (선택) 버튼 미리보기 영역 [x, y, 크기]. 없으면 부위 기본값을 씁니다.
+*/
+window.SUHYUN_DATA = {
+  title: '수현이의 옷입히기',
+
+  // 위에서부터 아래로 갈수록 앞에 그려집니다. z 값이 클수록 앞.
+  slots: {
+    back:   { label: '망토·날개', icon: '🦋', z: 10, crop: [30, 180, 340],  anchor: [320, 300] },
+    hair:   { label: '머리',      icon: '💇', z: 60, backZ: 15, crop: [80, 50, 240], anchor: [200, 100] },
+    bottom: { label: '바지·치마', icon: '👖', z: 30, crop: [70, 320, 260],  anchor: [200, 430] },
+    dress:  { label: '원피스',    icon: '👗', z: 35, crop: [15, 190, 370],  anchor: [200, 380] },
+    top:    { label: '윗옷',      icon: '👕', z: 40, crop: [100, 180, 200], anchor: [200, 270] },
+    shoes:  { label: '신발',      icon: '👟', z: 45, crop: [110, 500, 180], anchor: [200, 590] },
+    neck:   { label: '목도리',    icon: '🧣', z: 50, crop: [140, 180, 130], anchor: [200, 215] },
+    hat:    { label: '모자',      icon: '🎩', z: 70, crop: [90, 10, 220],   anchor: [200, 60] },
+    hand:   { label: '들고 있는 것', icon: '🪄', z: 80, crop: [190, 90, 230], anchor: [290, 300] }
+  },
+
+  // 같이 입을 수 없는 부위 (원피스를 입으면 윗옷·바지가 벗겨져요)
+  conflicts: {
+    dress: ['top', 'bottom'],
+    top: ['dress'],
+    bottom: ['dress']
+  },
+
+  // 몸 (여자아이/남자아이 × 피부색)
+  characters: [
+    { id: 'girl', label: '여자아이', icon: '👧', defaultHair: 'g-twin' },
+    { id: 'boy',  label: '남자아이', icon: '👦', defaultHair: 'b-short' }
+  ],
+  tones: [
+    { id: 'peach',   color: '#FBD9BF', label: '밝은 살구색' },
+    { id: 'honey',   color: '#EEC19A', label: '꿀색' },
+    { id: 'caramel', color: '#C98F63', label: '카라멜색' },
+    { id: 'cocoa',   color: '#8D5B3E', label: '코코아색' }
+  ],
+  // 몸 그림 경로: assets/base/<character>-<tone>.svg
+
+  // 주제 탭
+  themes: [
+    { id: 'girl',      label: '여자',     icon: '🎀', color: '#FF7AA8' },
+    { id: 'boy',       label: '남자',     icon: '⚽', color: '#4FA3F7' },
+    { id: 'princess',  label: '공주',     icon: '👸', color: '#9B74E8' },
+    { id: 'prince',    label: '왕자',     icon: '🤴', color: '#E9A91A' },
+    { id: 'christmas', label: '크리스마스', icon: '🎄', color: '#2E9E6B' }
+  ],
+  // 주제 배경 그림: assets/backdrops/<theme>.svg
+
+  items: [
+    // ---- 여자 ----
+    { id: 'g-twin',   theme: 'girl', slot: 'hair',   name: '양갈래',   src: 'assets/items/girl/hair-twin.svg', back: 'assets/items/girl/hair-twin-back.svg' },
+    { id: 'g-long',   theme: 'girl', slot: 'hair',   name: '긴 생머리', src: 'assets/items/girl/hair-long.svg', back: 'assets/items/girl/hair-long-back.svg' },
+    { id: 'g-bow',    theme: 'girl', slot: 'hat',    name: '리본',     src: 'assets/items/girl/hat-bow.svg' },
+    { id: 'g-heart',  theme: 'girl', slot: 'top',    name: '하트 티셔츠', src: 'assets/items/girl/top-heart.svg' },
+    { id: 'g-stripe', theme: 'girl', slot: 'top',    name: '노랑 줄무늬', src: 'assets/items/girl/top-stripe.svg' },
+    { id: 'g-skirt',  theme: 'girl', slot: 'bottom', name: '분홍 치마', src: 'assets/items/girl/bottom-skirt.svg' },
+    { id: 'g-shorts', theme: 'girl', slot: 'bottom', name: '파랑 반바지', src: 'assets/items/girl/bottom-shorts.svg' },
+    { id: 'g-polka',  theme: 'girl', slot: 'dress',  name: '물방울 원피스', src: 'assets/items/girl/dress-polka.svg' },
+    { id: 'g-shoes',  theme: 'girl', slot: 'shoes',  name: '빨간 구두', src: 'assets/items/girl/shoes-red.svg' },
+    { id: 'g-balloon', theme: 'girl', slot: 'hand',  name: '하트 풍선', src: 'assets/items/girl/hand-balloon.svg', crop: [230, 70, 150] },
+
+    // ---- 남자 ----
+    { id: 'b-short',  theme: 'boy', slot: 'hair',   name: '짧은 머리', src: 'assets/items/boy/hair-short.svg' },
+    { id: 'b-spiky',  theme: 'boy', slot: 'hair',   name: '뾰족 머리', src: 'assets/items/boy/hair-spiky.svg' },
+    { id: 'b-cap',    theme: 'boy', slot: 'hat',    name: '파랑 모자', src: 'assets/items/boy/hat-cap.svg' },
+    { id: 'b-star',   theme: 'boy', slot: 'top',    name: '별 티셔츠', src: 'assets/items/boy/top-star.svg' },
+    { id: 'b-stripe', theme: 'boy', slot: 'top',    name: '초록 줄무늬', src: 'assets/items/boy/top-stripe.svg' },
+    { id: 'b-jeans',  theme: 'boy', slot: 'bottom', name: '청바지',   src: 'assets/items/boy/bottom-jeans.svg' },
+    { id: 'b-shorts', theme: 'boy', slot: 'bottom', name: '주황 반바지', src: 'assets/items/boy/bottom-shorts.svg' },
+    { id: 'b-sneaker', theme: 'boy', slot: 'shoes', name: '운동화',   src: 'assets/items/boy/shoes-sneaker.svg' },
+    { id: 'b-ball',   theme: 'boy', slot: 'hand',   name: '축구공',   src: 'assets/items/boy/hand-ball.svg', crop: [240, 330, 120] },
+
+    // ---- 공주 ----
+    { id: 'pr-hair',   theme: 'princess', slot: 'hair',  name: '금발 긴 머리', src: 'assets/items/princess/hair-gold.svg', back: 'assets/items/princess/hair-gold-back.svg' },
+    { id: 'pr-tiara',  theme: 'princess', slot: 'hat',   name: '티아라',   src: 'assets/items/princess/hat-tiara.svg' },
+    { id: 'pr-pink',   theme: 'princess', slot: 'dress', name: '분홍 드레스', src: 'assets/items/princess/dress-pink.svg' },
+    { id: 'pr-lilac',  theme: 'princess', slot: 'dress', name: '보라 드레스', src: 'assets/items/princess/dress-lilac.svg' },
+    { id: 'pr-blue',   theme: 'princess', slot: 'dress', name: '하늘 드레스', src: 'assets/items/princess/dress-blue.svg' },
+    { id: 'pr-glass',  theme: 'princess', slot: 'shoes', name: '유리 구두', src: 'assets/items/princess/shoes-glass.svg' },
+    { id: 'pr-wings',  theme: 'princess', slot: 'back',  name: '요정 날개', src: 'assets/items/princess/back-wings.svg' },
+    { id: 'pr-wand',   theme: 'princess', slot: 'hand',  name: '별 지팡이', src: 'assets/items/princess/hand-wand.svg', crop: [250, 200, 150] },
+
+    // ---- 왕자 ----
+    { id: 'pc-hair',   theme: 'prince', slot: 'hair',   name: '금발 머리', src: 'assets/items/prince/hair-gold.svg' },
+    { id: 'pc-crown',  theme: 'prince', slot: 'hat',    name: '왕관',     src: 'assets/items/prince/hat-crown.svg' },
+    { id: 'pc-red',    theme: 'prince', slot: 'top',    name: '빨강 왕자옷', src: 'assets/items/prince/top-red.svg' },
+    { id: 'pc-navy',   theme: 'prince', slot: 'top',    name: '파랑 왕자옷', src: 'assets/items/prince/top-navy.svg' },
+    { id: 'pc-pants',  theme: 'prince', slot: 'bottom', name: '흰 바지',   src: 'assets/items/prince/bottom-white.svg' },
+    { id: 'pc-boots',  theme: 'prince', slot: 'shoes',  name: '긴 장화',   src: 'assets/items/prince/shoes-boots.svg' },
+    { id: 'pc-cape',   theme: 'prince', slot: 'back',   name: '빨간 망토', src: 'assets/items/prince/back-cape.svg' },
+    { id: 'pc-scepter', theme: 'prince', slot: 'hand',  name: '왕의 지팡이', src: 'assets/items/prince/hand-scepter.svg', crop: [250, 200, 130] },
+
+    // ---- 크리스마스 ----
+    { id: 'x-santa',   theme: 'christmas', slot: 'hat',    name: '산타 모자', src: 'assets/items/christmas/hat-santa.svg' },
+    { id: 'x-antlers', theme: 'christmas', slot: 'hat',    name: '루돌프 뿔', src: 'assets/items/christmas/hat-antlers.svg' },
+    { id: 'x-sweater', theme: 'christmas', slot: 'top',    name: '눈꽃 스웨터', src: 'assets/items/christmas/top-sweater.svg' },
+    { id: 'x-dress',   theme: 'christmas', slot: 'dress',  name: '산타 원피스', src: 'assets/items/christmas/dress-santa.svg' },
+    { id: 'x-pants',   theme: 'christmas', slot: 'bottom', name: '빨간 바지', src: 'assets/items/christmas/bottom-pants.svg' },
+    { id: 'x-boots',   theme: 'christmas', slot: 'shoes',  name: '산타 장화', src: 'assets/items/christmas/shoes-boots.svg' },
+    { id: 'x-scarf',   theme: 'christmas', slot: 'neck',   name: '목도리',   src: 'assets/items/christmas/neck-scarf.svg' },
+    { id: 'x-cane',    theme: 'christmas', slot: 'hand',   name: '사탕 지팡이', src: 'assets/items/christmas/hand-cane.svg', crop: [230, 220, 130] },
+    { id: 'x-gift',    theme: 'christmas', slot: 'hand',   name: '선물 상자', src: 'assets/items/christmas/hand-gift.svg', crop: [235, 310, 110] }
+  ]
+};
