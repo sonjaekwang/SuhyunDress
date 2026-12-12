@@ -545,6 +545,165 @@ nori = C(205, 304, 8, '#E0463F', 3.5) + L('M205 312 L205 340', '#FFC83D', 5) + C
 nori += P('M196 358 L214 358 L218 394 L192 394 Z', '#FF7AA8', 3) + L('M198 372 L212 372', '#FFFFFF', 3) + L('M197 384 L213 384', '#FFFFFF', 3)
 write(H + 'neck-norigae.svg', svg(nori))
 
+# ------------------------------------------------------------------ 5차 추가: 할로윈 / 동물 잠옷 / 직업놀이
+HW, AN, JB = 'items/halloween/', 'items/animal/', 'items/jobs/'
+DARK = '#2B2540'
+
+# ===== 할로윈 =====
+def witch_hat():
+    s = P('M104 92 Q200 122 296 92 Q300 108 200 130 Q100 108 104 92 Z', DARK)
+    s += P('M152 98 C158 62 184 40 208 24 C226 14 248 22 254 36 C232 36 228 62 248 98 Q200 114 152 98 Z', '#9B74E8')
+    s += hl('M166 84 Q172 62 192 46', 4) + P('M150 90 Q200 110 250 90 L249 106 Q200 124 151 106 Z', '#FFD45E', 3.5)
+    s += P('M188 100 H212 V114 H188 Z', DARK, 3) + P(star(246, 44, 7, 3), '#FFE266', 2)
+    return svg(s)
+write(HW + 'hat-witch.svg', witch_hat())
+
+horn = P('M156 90 C138 62 144 34 168 20 C160 46 174 64 182 88 Z', '#E0463F') + hl('M158 66 Q158 50 164 38', 3.5)
+write(HW + 'hat-horns.svg', svg(P('M134 100 Q200 64 266 100 L262 110 Q200 76 138 110 Z', DARK) + horn + mirror(horn)))
+ear = P('M142 98 L146 40 L188 72 Z', DARK) + P('M152 84 L153 58 L172 72 Z', '#FF9BC0', 3)
+write(HW + 'hat-cat.svg', svg(ear + mirror(ear) + P('M134 100 Q200 66 266 100 L262 108 Q200 76 138 108 Z', DARK)))
+
+write(HW + 'hair-purple.svg', hair_front('bangs', '#9B74E8'))
+write(HW + 'hair-purple-back.svg', hair_long_back('#9B74E8'))
+
+witch = P(BODICE + ' L284 462 L262 446 L238 470 L212 448 L188 472 L162 448 L138 470 L116 462 L150 292 Z', DARK)
+witch += P('M148 286 Q200 306 252 286 L254 304 Q200 324 146 304 Z', '#9B74E8', 4) + shade('M116 462 L138 470 L162 448 L188 472 L212 448 L238 470 L262 446 L284 462 L282 452 L262 434 L238 458 L212 436 L188 460 L162 436 L138 458 L118 452 Z', .0)
+witch += P(star(170, 400, 11, 5), '#FFD45E', 2.5) + P(star(230, 380, 9, 4), '#FFD45E', 2.5) + P(star(206, 436, 8, 3.5), '#C3A6F5', 2.5)
+write(HW + 'dress-witch.svg', svg(witch + hl('M160 224 L150 280', 4)))
+
+ghost = P('M142 208 Q200 192 258 208 L264 306 L304 522 Q288 544 272 524 Q254 552 236 526 Q218 556 200 528 Q182 556 164 526 Q146 552 128 524 Q112 544 96 522 L136 306 Z', '#E9DDFF')
+ghost += shade('M96 522 Q112 544 128 524 Q146 552 164 526 Q182 556 200 528 Q218 556 236 526 Q254 552 272 524 Q288 544 304 522 L300 506 Q200 540 100 506 Z', .12) + hl('M140 300 L112 480', 5)
+ghost += P(star(200, 420, 12, 5), '#FFFFFF', 2.5)
+write(HW + 'dress-ghost.svg', svg(ghost))
+
+ribs = L('M200 216 L200 338', '#fff', 5) + ''.join(L(f'M200 {y} Q{200-s*30} {y-6} {200-s*44} {y+10}', '#fff', 5) for y in (240, 266, 292) for s in (1, -1))
+ribs += L('M128 260 L146 268', '#fff', 4) + L('M272 260 L254 268', '#fff', 4)
+write(HW + 'top-skeleton.svg', tee(DARK, ribs))
+
+jack = P('M176 270 L192 270 L184 252 Z', '#FFE266', 3) + P('M208 270 L224 270 L216 252 Z', '#FFE266', 3) + P('M172 292 L182 302 L191 292 L200 302 L209 292 L218 302 L228 292 L228 304 Q200 320 172 304 Z', '#FFE266', 3)
+write(HW + 'top-pumpkin.svg', sweater('#FF9B3D', DARK, jack, DARK))
+
+cl = clip(PANTS)
+st_ = ''.join(f'<rect x="100" y="{y}" width="200" height="22" fill="#9B74E8"/>' for y in range(334, 600, 44))
+write(HW + 'bottom-stripe.svg', svg(P(PANTS, DARK) + f'<g clip-path="url(#k)">{st_}</g>' + P(PANTS, 'none') + P('M150 334 H250 V352 H150 Z', DARK) + L('M200 352 L200 408', INK, 3.5), cl))
+
+wing = P('M142 240 C102 188 52 186 28 212 C52 214 58 238 68 254 C80 238 98 244 102 264 C114 248 130 254 142 264 Z', DARK) + L('M138 246 C100 220 70 214 48 216', '#9B74E8', 4) + L('M130 254 C100 246 84 252 70 258', '#9B74E8', 4)
+write(HW + 'back-bat.svg', svg(wing + mirror(wing)))
+vcol = P('M150 214 L116 138 L176 190 Z', DARK) + P('M158 212 L130 158 L172 196 Z', '#E0463F', 3)
+vcape = P('M150 204 L250 204 L306 534 Q200 560 94 534 Z', DARK) + P('M94 534 Q200 560 306 534 L304 524 Q200 550 96 524 Z', '#E0463F', 3) + shade('M94 534 Q200 560 306 534 L303 520 Q200 546 97 520 Z', .15)
+write(HW + 'back-vampire.svg', svg(vcol + mirror(vcol) + vcape))
+
+bt = P('M200 224 L164 206 L164 242 Z', '#9B74E8') + P('M200 224 L236 206 L236 242 Z', '#9B74E8') + C(200, 224, 8, '#FFD45E', 3) + C(178, 224, 3.5, '#FFFFFF', 0) + C(222, 224, 3.5, '#FFFFFF', 0)
+write(HW + 'neck-bowtie.svg', svg(bt))
+write(HW + 'shoes-witch.svg', kkotsin(DARK, '#9B74E8', False))
+
+broom = L('M282 378 L294 168', INK, 14) + L('M282 378 L294 168', '#C98F63', 8)
+broom += P('M258 376 Q278 366 300 378 L310 442 Q280 456 248 442 Z', '#E9B44C') + P('M256 372 H302 V388 H256 Z', '#8B5A3C', 3.5)
+broom += L('M268 396 L264 436', INK, 3, 'opacity=".3"') + L('M284 396 L282 440', INK, 3, 'opacity=".3"')
+write(HW + 'hand-broom.svg', svg(broom))
+bucket = L('M272 354 Q286 336 300 372', INK, 5) + f'<ellipse cx="294" cy="402" rx="34" ry="28" fill="#FF9B3D" stroke="{INK}" stroke-width="4"/>' + P('M290 376 Q294 362 304 366 L300 378 Z', '#4FC08D', 3)
+bucket += P('M278 396 L288 396 L283 386 Z', '#FFE266', 2.5) + P('M300 396 L310 396 L305 386 Z', '#FFE266', 2.5) + P('M278 410 L286 416 L294 410 L302 416 L310 410 L310 418 Q294 428 278 418 Z', '#FFE266', 2.5)
+write(HW + 'hand-bucket.svg', svg(bucket))
+
+# ===== 동물 잠옷 =====
+def onesie(c_body, c_limb, belly, deco='', pad='#FFFFFF'):
+    limbs = [('l', 'M158 224 L134 338', 34), ('l', 'M242 224 L266 338', 34),
+             ('l', 'M183 350 L183 592', 36), ('l', 'M217 350 L217 592', 36),
+             ('e', 172, 598, 26, 14), ('e', 228, 598, 26, 14), ('c', 131, 350, 17), ('c', 269, 350, 17)]
+    s = sil(limbs, c_limb)
+    s += L('M200 372 L200 592', INK, 3) + C(131, 354, 6, pad, 0).replace('fill="' + pad + '"', 'fill="' + INK + '" fill-opacity=".22"') + C(269, 354, 6, pad, 0).replace('fill="' + pad + '"', 'fill="' + INK + '" fill-opacity=".22"')
+    s += sil([('p', 'M150 208 Q172 200 190 205 Q200 214 210 205 Q228 200 250 208 L254 350 Q254 368 240 368 H160 Q146 368 146 350 Z')], c_body)
+    s += f'<ellipse cx="200" cy="298" rx="34" ry="52" fill="{belly}" stroke="{INK}" stroke-width="3.5"/>'
+    s += P('M178 203 Q200 224 222 203 L222 212 Q200 234 178 212 Z', belly, 3.5) + hl('M158 224 L146 296', 4)
+    return svg(s + deco)
+stripes_cat = ''.join(L(f'M{x1} {y} l{dx} 6', INK, 4, 'opacity=".3"') for x1, y, dx in ((118, 296, 14), (122, 314, 12), (282, 296, -14), (278, 314, -12), (176, 520, 16), (176, 548, 16), (224, 520, -16), (224, 548, -16)))
+write(AN + 'dress-bunny.svg', onesie('#FFD7EE', '#FFD7EE', '#FFFFFF'))
+write(AN + 'dress-bear.svg', onesie('#C98F63', '#C98F63', '#EEC19A'))
+write(AN + 'dress-cat.svg', onesie('#FF9B3D', '#FF9B3D', '#FFE08A', stripes_cat))
+write(AN + 'dress-panda.svg', onesie('#FFFFFF', DARK, '#FFFFFF'))
+
+HOOD = 'M122 128 a78 74 0 1 0 156 0 a78 74 0 1 0 -156 0 Z M144 142 a56 52 0 1 1 112 0 a56 52 0 1 1 -112 0 Z'
+def hood(color, ears, deco=''):
+    return svg(ears + P(HOOD, color, 4, 'fill-rule="evenodd"') + hl('M146 86 Q164 62 196 56', 4) + deco)
+bunny_ear = P('M146 78 C124 34 132 4 152 6 C174 8 178 50 176 78 Z', '#FFD7EE') + P('M152 66 C142 40 146 18 154 18 C164 20 166 46 164 68 Z', '#FF9BC0', 3)
+write(AN + 'hat-bunny.svg', hood('#FFD7EE', bunny_ear + mirror(bunny_ear)))
+bear_ear = C(138, 66, 22, '#C98F63') + C(138, 66, 11, '#EEC19A', 3)
+write(AN + 'hat-bear.svg', hood('#C98F63', bear_ear + mirror(bear_ear)))
+cat_ear = P('M130 100 L128 40 L178 72 Z', '#FF9B3D') + P('M140 86 L140 58 L164 74 Z', '#FF9BC0', 3)
+write(AN + 'hat-cat.svg', hood('#FF9B3D', cat_ear + mirror(cat_ear), L('M190 66 L189 82', INK, 4, 'opacity=".3"') + L('M200 62 L200 80', INK, 4, 'opacity=".3"') + L('M210 66 L211 82', INK, 4, 'opacity=".3"')))
+panda_ear = C(136, 68, 22, DARK)
+write(AN + 'hat-panda.svg', hood('#FFFFFF', panda_ear + mirror(panda_ear)))
+
+write(AN + 'back-bunny.svg', svg(C(268, 376, 19, '#FFFFFF') + hl('M258 368 Q262 360 270 360', 4)))
+write(AN + 'back-bear.svg', svg(C(264, 378, 14, '#C98F63')))
+write(AN + 'back-cat.svg', svg(P('M240 366 Q314 372 308 322 Q304 296 320 284 Q342 310 330 342 Q318 396 240 394 Z', '#FF9B3D') + L('M312 320 L324 324', INK, 4, 'opacity=".3"') + L('M310 342 L324 342', INK, 4, 'opacity=".3"')))
+
+fl = f'<ellipse cx="176" cy="594" rx="30" ry="19" fill="#FFD7EE" stroke="{INK}" stroke-width="4"/>' + C(160, 580, 9, '#FFFFFF', 3.5) + C(186, 578, 9, '#FFFFFF', 3.5) + C(176, 600, 5, '#FF9BC0', 2.5)
+write(AN + 'shoes-fluffy.svg', svg(fl + mirror(fl)))
+write(AN + 'hat-nightcap.svg', svg(P('M138 94 C140 58 170 32 214 26 C246 22 268 40 278 66 C260 60 252 72 262 98 Q200 110 138 94 Z', '#8CCBF7') + hl('M152 70 Q164 50 192 38', 4) + P('M134 88 Q200 110 266 92 L266 108 Q200 126 134 106 Z', '#FFFFFF') + C(280, 68, 13, '#FFFFFF') + P(star(196, 62, 9, 4), '#FFE266', 2.5)))
+
+pj_stars = ''.join(P(star(x, y, r, r*.45), '#FFE266', 2.5) for x, y, r in ((176, 262, 9), (226, 252, 8), (206, 296, 10), (172, 322, 8), (234, 326, 9)))
+write(AN + 'top-pajama.svg', sweater('#8CCBF7', '#FFFFFF', pj_stars, '#FFFFFF'))
+pj = P(PANTS, '#8CCBF7') + P('M150 334 H250 V352 H150 Z', '#8CCBF7') + L('M200 352 L200 408', INK, 3.5)
+pj += P('M154 548 H198 L197 578 H154 Z', '#FFFFFF', 4) + P('M202 548 H246 L246 578 H203 Z', '#FFFFFF', 4)
+pj += ''.join(P(star(x, y, 8, 3.6), '#FFE266', 2.5) for x, y in ((174, 400), (226, 430), (176, 480), (224, 510), (180, 530)))
+write(AN + 'bottom-pajama.svg', svg(pj))
+
+teddy = C(290, 366, 17, '#C98F63') + C(278, 354, 7, '#C98F63', 3.5) + C(302, 354, 7, '#C98F63', 3.5) + f'<ellipse cx="290" cy="404" rx="20" ry="24" fill="#C98F63" stroke="{INK}" stroke-width="4"/>' + C(286, 362, 2.4, INK, 0) + C(296, 362, 2.4, INK, 0) + C(291, 369, 3.5, INK, 0) + f'<ellipse cx="290" cy="406" rx="11" ry="14" fill="#EEC19A" stroke="{INK}" stroke-width="3"/>'
+write(AN + 'hand-teddy.svg', svg(teddy))
+pillow = P('M256 346 Q292 336 328 346 Q336 380 328 414 Q292 424 256 414 Q248 380 256 346 Z', '#FFB6D1') + P(star(292, 380, 16, 7), '#FFE266', 3) + C(256, 346, 5, '#FFFFFF', 3) + C(328, 346, 5, '#FFFFFF', 3) + C(256, 414, 5, '#FFFFFF', 3) + C(328, 414, 5, '#FFFFFF', 3)
+write(AN + 'hand-pillow.svg', svg(pillow))
+
+# ===== 직업놀이 =====
+cross = lambda cx, cy, s: P(f'M{cx-s/3} {cy-s} h{2*s/3} v{s*2/3} h{s*2/3} v{2*s/3} h{-s*2/3} v{s*2/3} h{-2*s/3} v{-s*2/3} h{-s*2/3} v{-2*s/3} h{s*2/3} Z', '#E0463F', 2.5)
+write(JB + 'hat-nurse.svg', svg(P('M140 98 Q146 58 200 54 Q254 58 260 98 Q200 112 140 98 Z', '#FFFFFF') + shade('M140 98 Q200 112 260 98 L258 90 Q200 104 142 90 Z', .1) + cross(200, 78, 14)))
+fh = P('M118 102 Q200 120 282 102 Q282 116 200 126 Q118 116 118 102 Z', '#E0463F') + shade('M118 102 Q200 120 282 102 L282 112 Q200 126 118 112 Z', .15)
+fh += P('M132 104 C130 46 270 46 268 104 Z', '#E0463F') + hl('M148 84 Q164 60 196 54') + P('M188 54 Q200 42 212 54 L210 104 H190 Z', '#FFD45E', 3.5) + P('M178 78 L222 78 L222 98 Q200 110 178 98 Z', '#FFD45E', 3) + P(star(200, 90, 8, 3.5), '#E0463F', 2)
+write(JB + 'hat-firefighter.svg', svg(fh))
+chef = sil([('c', 166, 54, 26), ('c', 200, 38, 30), ('c', 234, 54, 26), ('p', 'M154 56 H246 V100 H154 Z')], '#FFFFFF')
+write(JB + 'hat-chef.svg', svg(chef + shade('M154 88 H246 V100 H154 Z', .12) + L('M176 44 Q182 36 192 36', '#FFFFFF', 0) + hl('M156 40 Q166 30 180 30', 4) + L('M170 66 L170 98', INK, 3, 'opacity=".2"') + L('M200 62 L200 98', INK, 3, 'opacity=".2"') + L('M230 66 L230 98', INK, 3, 'opacity=".2"')))
+pol = P('M140 102 Q200 118 262 102 Q256 120 200 120 Q150 120 140 102 Z', DARK) + P('M138 102 C136 58 264 58 262 102 Z', '#3E5CC9') + hl('M150 84 Q166 66 196 62') + P('M142 100 H258 V110 Q200 122 142 110 Z', DARK, 3) + P(star(200, 82, 11, 5), '#FFD45E', 3)
+write(JB + 'hat-police.svg', svg(pol))
+
+def coat(color, trim, deco='', long_=True):
+    hem = 440 if long_ else 354
+    shapes = [('l', 'M158 224 L134 336', 34), ('l', 'M242 224 L266 336', 34),
+              ('p', f'M150 206 Q172 198 190 203 Q200 214 210 203 Q228 198 250 206 L{262 if long_ else 254} {hem-8} Q{262 if long_ else 254} {hem} 252 {hem} L148 {hem} Q{138 if long_ else 146} {hem} {138 if long_ else 146} {hem-8} Z')]
+    s = sil(shapes, color)
+    s += P('M114 330 Q132 340 152 330 L148 352 Q132 360 118 352 Z', trim, 4) + P('M248 330 Q268 340 286 330 L282 352 Q268 360 252 352 Z', trim, 4)
+    s += P('M178 203 Q200 224 222 203 L222 212 Q200 234 178 212 Z', trim, 4) + L('M200 224 L200 ' + str(hem - 2), INK, 3.5)
+    return svg(s + deco)
+dcoat = cross(232, 300, 12) + P('M222 330 H248 V348 H222 Z', '#FFFFFF', 3) + C(186, 270, 4, INK, 0) + C(186, 310, 4, INK, 0) + C(186, 350, 4, INK, 0)
+write(JB + 'top-doctor.svg', coat('#FFFFFF', '#E4ECF6', dcoat))
+fire = ''.join(f'<rect x="146" y="{y}" width="108" height="12" fill="#FFE266" stroke="{INK}" stroke-width="3"/>' for y in (296, 322)) + L('M142 318 L136 334', '#FFE266', 8) + L('M258 318 L264 334', '#FFE266', 8)
+write(JB + 'top-firefighter.svg', coat('#FF9B3D', '#FFE266', fire, False))
+chefj = ''.join(C(x, y, 5, '#8CCBF7', 3) for x in (186, 214) for y in (256, 286, 316))
+write(JB + 'top-chef.svg', coat('#FFFFFF', '#FFFFFF', chefj + L('M200 224 L200 350', INK, 3.5), False))
+polt = P('M184 204 L200 232 L216 204 Z', '#FFFFFF', 3) + P('M196 226 L204 226 L208 290 L200 300 L192 290 Z', DARK, 3) + P(star(230, 262, 12, 5.5), '#FFD45E', 3) + L('M170 296 H190', INK, 3, 'opacity=".3"')
+write(JB + 'top-police.svg', coat('#3E5CC9', '#FFFFFF', polt, False))
+
+fp = P(PANTS, '#FF9B3D') + P('M150 334 H250 V352 H150 Z', '#FF9B3D') + L('M200 352 L200 408', INK, 3.5)
+fp += ''.join(f'<rect x="{x}" y="470" width="44" height="12" fill="#FFE266" stroke="{INK}" stroke-width="3"/>' for x in (154, 202))
+write(JB + 'bottom-firefighter.svg', svg(fp))
+ck = ''.join(f'<rect x="{x}" y="{y}" width="20" height="20" fill="{DARK}" fill-opacity=".85"/>' for x in range(140, 260, 40) for y in range(334, 600, 40)) + ''.join(f'<rect x="{x+20}" y="{y+20}" width="20" height="20" fill="{DARK}" fill-opacity=".85"/>' for x in range(120, 260, 40) for y in range(314, 600, 40))
+write(JB + 'bottom-chef.svg', svg(P(PANTS, '#FFFFFF') + f'<g clip-path="url(#k)">{ck}</g>' + P(PANTS, 'none') + P('M150 334 H250 V352 H150 Z', '#FFFFFF') + L('M200 352 L200 408', INK, 3.5), clip(PANTS)))
+write(JB + 'bottom-police.svg', pants(DARK, None, '#FFD45E'))
+write(JB + 'shoes-fire.svg', boots(DARK, '#FFD45E'))
+write(JB + 'shoes-work.svg', shoe(DARK, '#FFFFFF'))
+
+steth = L('M172 206 Q166 268 200 282 Q234 268 228 206', DARK, 5) + C(200, 292, 11, '#E4ECF6', 3.5) + C(200, 292, 4, '#8CCBF7', 2) + C(172, 204, 4.5, '#E4ECF6', 3) + C(228, 204, 4.5, '#E4ECF6', 3)
+write(JB + 'neck-stethoscope.svg', svg(steth))
+write(JB + 'neck-neckerchief.svg', svg(P('M168 198 Q200 218 232 198 L226 220 L200 250 L174 220 Z', '#E0463F') + ''.join(C(x, y, 3.5, '#FFFFFF', 0) for x, y in ((184, 216), (216, 216), (200, 232)))))
+whistle = L('M174 206 Q200 272 226 206', '#FFD45E', 4) + P('M188 264 H214 V280 Q214 288 206 288 H196 Q188 288 188 280 Z', '#E4ECF6', 3.5) + C(200, 274, 3.5, DARK, 0)
+write(JB + 'neck-whistle.svg', svg(whistle))
+
+bag = L('M280 382 Q296 352 312 382', INK, 6) + P('M262 380 H330 L326 432 Q326 440 318 440 H274 Q266 440 266 432 Z', '#C98F63') + C(296, 410, 13, '#FFFFFF', 3) + cross(296, 410, 8)
+write(JB + 'hand-bag.svg', svg(bag))
+ext = L('M296 338 Q322 336 320 372', DARK, 5) + P('M272 346 H304 V420 Q304 432 294 432 H282 Q272 432 272 420 Z', '#E0463F') + P('M278 328 H298 V346 H278 Z', '#FFD45E', 3.5) + P('M274 376 H302 V396 H274 Z', '#FFFFFF', 3) + hl('M278 356 L278 366', 3.5)
+write(JB + 'hand-extinguisher.svg', svg(ext))
+pan = L('M270 356 L292 352', INK, 14) + L('M270 356 L292 352', '#8B5A3C', 8) + f'<ellipse cx="318" cy="352" rx="36" ry="12" fill="{DARK}" stroke="{INK}" stroke-width="4"/>' + '<ellipse cx="318" cy="350" rx="20" ry="6" fill="#FFFFFF"/><circle cx="320" cy="349" r="5" fill="#FFD45E"/>'
+write(JB + 'hand-pan.svg', svg(pan))
+
 # ------------------------------------------------------------------ backdrops (tiles)
 def tile(shapes, bg, name):
     write(f'backdrops/{name}.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160"><rect width="160" height="160" fill="{bg}"/>{shapes}</svg>\n')
@@ -561,6 +720,17 @@ tile(snow, '#D8F0E4', 'christmas')
 def blossom(cx, cy, r, col, op):
     return ''.join(f'<circle cx="{cx+r*math.cos(math.radians(a)):.1f}" cy="{cy+r*math.sin(math.radians(a)):.1f}" r="{r*0.62:.1f}" fill="{col}" opacity="{op}"/>' for a in range(-90, 270, 72)) + f'<circle cx="{cx}" cy="{cy}" r="{r*0.4:.1f}" fill="#FFD45E" opacity="{min(1, op+.4)}"/>'
 tile(blossom(34, 38, 11, '#FF9BC0', .45) + blossom(112, 92, 13, '#FF9BC0', .4) + blossom(52, 128, 8, '#fff', .9) + blossom(136, 30, 8, '#fff', .9) + '<circle cx="84" cy="64" r="5" fill="#16A5A5" opacity=".25"/><circle cx="20" cy="92" r="4" fill="#16A5A5" opacity=".25"/>', '#D9F1EE', 'hanbok')
+def bat(cx, cy, k, col, op):
+    return f'<path d="M{cx} {cy} q{-6*k} {-10*k} {-16*k} {-8*k} q{4*k} {2*k} {4*k} {8*k} q{6*k} {-4*k} {12*k} {0*k} q{6*k} {-4*k} {12*k} {0*k} q{0*k} {-6*k} {4*k} {-8*k} q{-10*k} {-2*k} {-16*k} {8*k} Z" fill="{col}" opacity="{op}"/>'
+def pumpkin(cx, cy, r, op):
+    return f'<ellipse cx="{cx}" cy="{cy}" rx="{r}" ry="{r*.82:.1f}" fill="#FF9B3D" opacity="{op}"/><rect x="{cx-2}" y="{cy-r*.82-5:.1f}" width="4" height="7" rx="2" fill="#4FC08D" opacity="{op}"/>'
+tile(pumpkin(36, 40, 15, .5) + pumpkin(116, 112, 11, .45) + st(110, 40, 9, '#9B74E8', .35) + st(40, 120, 8, '#9B74E8', .3) + bat(82, 84, 1.1, '#9B74E8', .3) + '<circle cx="140" cy="70" r="3" fill="#fff" opacity=".9"/>', '#FFE6CC', 'halloween')
+def moon(cx, cy, r, op):
+    return f'<path d="M{cx} {cy-r} A{r} {r} 0 1 0 {cx+r*.7:.1f} {cy+r*.7:.1f} A{r*.8:.1f} {r*.8:.1f} 0 1 1 {cx} {cy-r} Z" fill="#FFD45E" opacity="{op}"/>'
+tile(moon(40, 44, 16, .5) + st(110, 36, 8, '#fff', .95) + st(96, 108, 11, '#8CCBF7', .4) + st(30, 118, 7, '#fff', .95) + hrt(140, 130, 6, '#FF9BC0', .5) + '<circle cx="76" cy="72" r="3" fill="#fff"/>', '#DCEBFF', 'animal')
+def plus(cx, cy, s_, col, op):
+    return f'<rect x="{cx-s_/6}" y="{cy-s_/2}" width="{s_/3}" height="{s_}" rx="{s_/10}" fill="{col}" opacity="{op}"/><rect x="{cx-s_/2}" y="{cy-s_/6}" width="{s_}" height="{s_/3}" rx="{s_/10}" fill="{col}" opacity="{op}"/>'
+tile(plus(34, 38, 22, '#5B6EE1', .3) + plus(112, 104, 16, '#E0463F', .3) + st(110, 34, 9, '#FFD45E', .6) + '<circle cx="50" cy="118" r="9" fill="#fff" opacity=".9"/><circle cx="136" cy="64" r="5" fill="#5B6EE1" opacity=".25"/>' + st(80, 76, 7, '#fff', .9), '#E3E8FF', 'jobs')
 
 # favicon
 write('favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#FFE3EE"/><circle cx="32" cy="28" r="14" fill="#FBD9BF" stroke="#4A3566" stroke-width="3"/><path d="M18 28 C16 14 30 10 32 10 C40 10 50 16 46 28 C42 20 36 18 32 18 C26 20 20 22 18 28 Z" fill="#8A5A3C" stroke="#4A3566" stroke-width="3" stroke-linejoin="round"/><path d="M14 52 Q32 38 50 52 Z" fill="#FF7AA8" stroke="#4A3566" stroke-width="3" stroke-linejoin="round"/></svg>\n')

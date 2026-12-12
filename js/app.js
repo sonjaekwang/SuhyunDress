@@ -263,6 +263,8 @@
     $('#app').dataset.theme = id;
     $('#stage').style.backgroundImage = `url("assets/backdrops/${id}.svg")`;
     document.querySelectorAll('.theme').forEach((b) => b.setAttribute('aria-selected', b.id === 'theme-' + id));
+    const nav = $('#themes'), sel = $('#theme-' + id);
+    nav.scrollTo({ left: sel.offsetLeft - (nav.clientWidth - sel.offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
     renderItems();
   }
 
@@ -365,6 +367,11 @@
     state.sound = !state.sound; save(); markControls();
     if (state.sound) sfx.tap();
   });
+  const navEl = $('#themes');
+  const updateMore = () => navEl.classList.toggle('more', navEl.scrollLeft + navEl.clientWidth < navEl.scrollWidth - 4);
+  navEl.addEventListener('scroll', updateMore, { passive: true });
+  addEventListener('resize', updateMore);
   setTheme(state.theme);
+  updateMore();
   renderStage({ quiet: true });
 })();
