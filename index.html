@@ -26,9 +26,11 @@
         <div class="group" id="chars" role="group" aria-label="캐릭터 고르기"></div>
         <div class="group" id="tones" role="group" aria-label="피부색 고르기"></div>
         <div class="group actions" role="group" aria-label="놀이 버튼">
+          <button type="button" class="act primary" id="btn-savealbum" aria-label="지금 모습을 앨범에 저장하기"><span aria-hidden="true">💾</span><b>저장하기</b></button>
+          <button type="button" class="act" id="btn-album" aria-label="앨범 보기"><span aria-hidden="true">📖</span><b>앨범</b><i class="badge" id="album-badge" hidden></i></button>
+          <button type="button" class="act" id="btn-new" aria-label="새로 시작하기"><span aria-hidden="true">🆕</span><b>새로 시작</b></button>
           <button type="button" class="act" id="btn-random" aria-label="랜덤으로 입히기"><span aria-hidden="true">🎲</span><b>랜덤</b></button>
-          <button type="button" class="act" id="btn-reset" aria-label="처음부터 다시"><span aria-hidden="true">🧹</span><b>처음부터</b></button>
-          <button type="button" class="act" id="btn-save" aria-label="사진으로 저장"><span aria-hidden="true">📷</span><b>저장</b></button>
+          <button type="button" class="act" id="btn-photo" aria-label="사진 파일로 내려받기"><span aria-hidden="true">📷</span><b>사진</b></button>
           <button type="button" class="act" id="btn-sound" aria-label="소리 켜고 끄기" aria-pressed="true"><span aria-hidden="true">🔊</span><b>소리</b></button>
         </div>
       </div>
@@ -45,6 +47,48 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </main>
+
+  <!-- 앨범 -->
+  <div class="overlay" id="album" hidden role="dialog" aria-modal="true" aria-labelledby="album-title">
+    <div class="book">
+      <header class="book-head">
+        <h2 id="album-title"><span aria-hidden="true">📖</span> 내 앨범</h2>
+        <span class="book-count" id="album-count"></span>
+        <button type="button" class="x" id="album-close" aria-label="앨범 닫기">✕</button>
+      </header>
+      <div class="book-pages" id="book-pages"></div>
+      <footer class="book-foot" id="book-foot">
+        <button type="button" class="nav" id="page-prev" aria-label="앞 장">◀</button>
+        <div class="dots" id="page-dots" aria-hidden="true"></div>
+        <button type="button" class="nav" id="page-next" aria-label="뒷 장">▶</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- 크게 보기 -->
+  <div class="overlay" id="viewer" hidden role="dialog" aria-modal="true" aria-label="코디 크게 보기">
+    <div class="viewer-card">
+      <button type="button" class="nav big" id="view-prev" aria-label="앞 사진">◀</button>
+      <div class="viewer-photo" id="viewer-photo"></div>
+      <button type="button" class="nav big" id="view-next" aria-label="뒷 사진">▶</button>
+      <div class="viewer-side">
+        <p class="viewer-cap" id="viewer-cap"></p>
+        <button type="button" class="act wide primary" id="view-load"><span aria-hidden="true">✏️</span><b>다시 입혀보기</b></button>
+        <button type="button" class="act wide" id="view-del"><span aria-hidden="true">🗑️</span><b>지우기</b></button>
+        <button type="button" class="act wide" id="view-close"><span aria-hidden="true">✕</span><b>닫기</b></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 물어보기 -->
+  <div class="overlay" id="ask" hidden role="alertdialog" aria-modal="true" aria-labelledby="ask-title">
+    <div class="ask-card">
+      <div class="ask-icon" id="ask-icon" aria-hidden="true"></div>
+      <h2 id="ask-title"></h2>
+      <p id="ask-text"></p>
+      <div class="ask-buttons" id="ask-buttons"></div>
+    </div>
+  </div>
 
   <script src="data/manifest.js"></script>
   <script src="data/svg-bundle.js"></script>

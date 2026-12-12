@@ -85,19 +85,19 @@
   }
 
   /* ---------- 캐릭터 그림 ---------- */
-  const baseSrc = () => `assets/base/${state.char}-${state.tone}.svg`;
-
   const layerEls = new Map(); // key -> <img>
-  function desiredLayers() {
-    const list = [{ key: 'base', src: baseSrc(), z: BODY_Z }];
-    for (const [slot, id] of Object.entries(state.worn)) {
+  function layersFor(st) {
+    const list = [{ key: 'base', src: `assets/base/${st.char}-${st.tone}.svg`, z: BODY_Z }];
+    for (const [slot, id] of Object.entries(st.worn)) {
       const it = itemById[id], sd = D.slots[slot];
       if (!it || !sd) continue;
-      list.push({ key: slot + ':front', src: srcOf(it, 'src', state.tints[slot]), z: sd.z });
-      if (it.back) list.push({ key: slot + ':back', src: srcOf(it, 'back', state.tints[slot]), z: sd.backZ || 15 });
+      const tint = st.tints && st.tints[slot];
+      list.push({ key: slot + ':front', src: srcOf(it, 'src', tint), z: sd.z });
+      if (it.back) list.push({ key: slot + ':back', src: srcOf(it, 'back', tint), z: sd.backZ || 15 });
     }
     return list;
   }
+  const desiredLayers = () => layersFor(state);
   function renderStage(opts = {}) {
     const box = $('#layers');
     const want = desiredLayers();
@@ -329,9 +329,221 @@
     sfx.tada(); sparkle('hat'); sparkle('top'); sparkle('shoes');
     save(); renderStage(); markWorn();
   }
-  function resetOutfit() {
-    state.worn = { hair: charById[state.char].defaultHair }; state.tints = {}; focus = null;
-    sfx.take(); save(); renderStage({ quiet: true }); markWorn();
+
+  /* ---------- 앨범 (저장한 코디를 책처럼 넘겨 봐요) ---------- */
+  const AKEY = 'suhyun-dress-album-v1', MAX_ALBUM = 60;
+  const themeById = Object.fromEntries(D.themes.map((t) => [t.id, t]));
+  const validEntry = (e) => e && charById[e.char] && D.tones.some((t) => t.id === e.tone) && themeById[e.theme] && e.worn && typeof e.worn === 'object';
+  let album = [];
+  try {
+    const a = JSON.parse(localStorage.getItem(AKEY) || '[]');
+    if (Array.isArray(a)) album = a.filter(validEntry);
+  } catch (e) { /* 앨범이 없으면 빈 앨범 */ }
+  const storeAlbum = () => { try { localStorage.setItem(AKEY, JSON.stringify(album)); return true; } catch (e) { return false; } };
+
+  // 같은 옷인지 비교하는 열쇠 (주제는 빼고, 몸·옷·색만)
+  const sigOf = (st) => JSON.stringify([st.char, st.tone, Object.keys(st.worn).sort().map((k) => [k, st.worn[k], (st.tints && st.tints[k]) || null])]);
+  const freshSig = () => sigOf({ char: state.char, tone: state.tone, worn: { hair: charById[state.char].defaultHair }, tints: {} });
+  const isFresh = () => sigOf(state) === freshSig();
+  const isSaved = () => album.some((e) => sigOf(e) === sigOf(state));
+  const isDirty = () => !isFresh() && !isSaved();
+
+  function updateAlbumBadge() {
+    const b = $('#album-badge');
+    b.hidden = !album.length; b.textContent = album.length;
+  }
+
+  /* 큰 창 열고 닫기 (맨 위 창부터 닫혀요) */
+  const stack = [];
+  function openLayer(sel, focusSel) {
+    const el = $(sel);
+    stack.push({ el, opener: document.activeElement });
+    el.hidden = false;
+    const f = el.querySelector(focusSel || 'button');
+    if (f) f.focus();
+  }
+  function closeLayer(sel) {
+    const i = stack.findIndex((l) => l.el === $(sel));
+    if (i < 0) return;
+    const [l] = stack.splice(i, 1);
+    l.el.hidden = true;
+    if (l.opener && l.opener.focus && document.contains(l.opener)) l.opener.focus();
+  }
+  const topLayer = () => stack[stack.length - 1];
+
+  /* 물어보기 창: 누른 버튼의 value 를 돌려줘요 */
+  function ask({ icon, title, text, buttons }) {
+    return new Promise((resolve) => {
+      $('#ask-icon').textContent = icon; $('#ask-title').textContent = title; $('#ask-text').textContent = text;
+      const box = $('#ask-buttons'); box.replaceChildren();
+      const done = (v) => { closeLayer('#ask'); resolve(v); };
+      for (const b of buttons) {
+        const el = document.createElement('button');
+        el.type = 'button'; el.className = 'act wide' + (b.kind === 'primary' ? ' primary' : '');
+        el.innerHTML = `<span aria-hidden="true">${b.icon}</span><b>${b.label}</b>`;
+        el.addEventListener('click', () => done(b.value));
+        box.appendChild(el);
+      }
+      $('#ask').style.setProperty('--accent', themeById[state.theme].color);
+      $('#ask').dataset.cancel = buttons[buttons.length - 1].value;
+      $('#ask')._done = done;
+      openLayer('#ask', '.act.primary');
+    });
+  }
+
+  function saveToAlbum() {
+    if (isFresh()) { toast('옷을 입힌 다음에 저장해요!'); return false; }
+    if (isSaved()) { toast('이미 앨범에 있어요 📖'); return true; }
+    if (album.length >= MAX_ALBUM) { toast('앨범이 가득 찼어요. 앨범에서 하나를 지워주세요.'); return false; }
+    const e = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: Date.now(), char: state.char, tone: state.tone, theme: state.theme, worn: { ...state.worn }, tints: { ...state.tints } };
+    album.unshift(e);
+    if (!storeAlbum()) { album.shift(); toast('저장하지 못했어요. 저장 공간이 부족해요.'); return false; }
+    sfx.tada(); sparkle('hat'); sparkle('top'); sparkle('shoes');
+    toast('앨범에 저장했어요! 📖');
+    updateAlbumBadge();
+    const btn = $('#btn-album'); btn.classList.remove('pulse'); void btn.offsetWidth; btn.classList.add('pulse');
+    return true;
+  }
+
+  // 저장하지 않은 옷이 있으면 먼저 물어봐요
+  async function guardUnsaved(next, text) {
+    if (!isDirty()) return next();
+    const v = await ask({
+      icon: '🤔', title: '입은 옷을 저장할까요?', text,
+      buttons: [
+        { label: '저장하고 계속', icon: '💾', value: 'save', kind: 'primary' },
+        { label: '저장 안 하고 계속', icon: '➡️', value: 'skip' },
+        { label: '취소', icon: '✋', value: 'cancel' }
+      ]
+    });
+    if (v === 'cancel') return;
+    if (v === 'save' && !saveToAlbum()) return;
+    next();
+  }
+
+  function newStart() {
+    guardUnsaved(() => {
+      state.worn = { hair: charById[state.char].defaultHair }; state.tints = {}; focus = null;
+      sfx.take(); save(); renderStage({ quiet: true }); markWorn();
+      toast('새로 시작해요! ✨');
+    }, '새로 시작하면 지금 입은 옷이 사라져요.');
+  }
+
+  /* 작은 캐릭터 그림 (앨범 사진) */
+  function buildMini(st) {
+    const div = document.createElement('div');
+    div.className = 'mini';
+    div.style.backgroundImage = `url("assets/backdrops/${st.theme}.svg")`;
+    for (const l of layersFor(st)) {
+      const im = new Image();
+      im.alt = ''; im.draggable = false; im.src = l.src; im.style.zIndex = l.z;
+      div.appendChild(im);
+    }
+    return div;
+  }
+  const dateLabel = (t) => { const d = new Date(t); return `${d.getMonth() + 1}월 ${d.getDate()}일`; };
+  const perPage = () => (matchMedia('(max-width: 700px)').matches ? 4 : 6);
+  const wornNames = (e) => Object.values(e.worn).map((id) => itemById[id] && itemById[id].name).filter(Boolean).join(', ');
+
+  let pageNow = 0;
+  function renderAlbum(keepPage) {
+    const pages = $('#book-pages'); pages.replaceChildren();
+    $('#album-count').textContent = album.length ? `${album.length}장` : '';
+    $('#book-foot').hidden = !album.length;
+    if (!album.length) {
+      const empty = document.createElement('div');
+      empty.className = 'book-empty';
+      empty.innerHTML = '<div aria-hidden="true">📖</div><p>아직 저장한 옷이 없어요.</p><p>옷을 입히고 <b>💾 저장하기</b>를 눌러보세요!</p>';
+      pages.appendChild(empty);
+      return;
+    }
+    const n = perPage(), total = Math.ceil(album.length / n);
+    for (let p = 0; p < total; p++) {
+      const pg = document.createElement('section');
+      pg.className = 'page cols' + (n === 4 ? '2' : '3');
+      pg.setAttribute('aria-label', `${p + 1}쪽`);
+      album.slice(p * n, p * n + n).forEach((e, k) => {
+        const idx = p * n + k, th = themeById[e.theme];
+        const fig = document.createElement('figure');
+        fig.className = 'frame'; fig.style.setProperty('--accent', th.color);
+        const photo = document.createElement('button');
+        photo.type = 'button'; photo.className = 'photo';
+        photo.setAttribute('aria-label', `${th.label} 코디 ${dateLabel(e.t)} 크게 보기`);
+        photo.appendChild(buildMini(e));
+        photo.addEventListener('click', () => { sfx.tap(); openViewer(idx); });
+        const cap = document.createElement('figcaption');
+        cap.textContent = `${th.icon} ${dateLabel(e.t)}`;
+        fig.append(photo, cap);
+        pg.appendChild(fig);
+      });
+      pages.appendChild(pg);
+    }
+    const dots = $('#page-dots'); dots.replaceChildren();
+    for (let p = 0; p < total; p++) dots.appendChild(document.createElement('i'));
+    pageNow = Math.min(keepPage || 0, total - 1);
+    pages.scrollTo({ left: pageNow * pages.clientWidth, behavior: 'auto' });
+    markPage();
+  }
+  function markPage() {
+    const pages = $('#book-pages'), total = pages.querySelectorAll('.page').length;
+    if (pages.clientWidth) pageNow = Math.round(pages.scrollLeft / pages.clientWidth);
+    document.querySelectorAll('#page-dots i').forEach((d, i) => d.classList.toggle('on', i === pageNow));
+    $('#page-prev').disabled = pageNow <= 0;
+    $('#page-next').disabled = pageNow >= total - 1;
+  }
+  function goPage(delta) {
+    const pages = $('#book-pages');
+    pages.scrollTo({ left: (pageNow + delta) * pages.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+    sfx.tap();
+  }
+  function openAlbum() {
+    sfx.tap(); renderAlbum(0);
+    $('#album').style.setProperty('--accent', themeById[state.theme].color);
+    openLayer('#album', '#album-close');
+  }
+
+  /* 크게 보기 */
+  let viewIdx = 0;
+  function renderViewer() {
+    const e = album[viewIdx], th = themeById[e.theme];
+    const box = $('#viewer-photo'); box.replaceChildren(buildMini(e));
+    $('#viewer-cap').textContent = `${th.icon} ${th.label} · ${dateLabel(e.t)}  (${viewIdx + 1} / ${album.length})`;
+    $('#viewer-photo').setAttribute('aria-label', '입은 것: ' + wornNames(e));
+    $('#view-prev').disabled = viewIdx <= 0;
+    $('#view-next').disabled = viewIdx >= album.length - 1;
+    $('#viewer').style.setProperty('--accent', th.color);
+  }
+  function openViewer(i) { viewIdx = i; renderViewer(); openLayer('#viewer', '#view-load'); }
+  function stepViewer(d) {
+    const n = viewIdx + d;
+    if (n < 0 || n >= album.length) return;
+    viewIdx = n; sfx.tap(); renderViewer();
+  }
+  function loadEntry() {
+    const e = album[viewIdx];
+    guardUnsaved(() => {
+      state.char = e.char; state.tone = e.tone; state.worn = {}; state.tints = {};
+      for (const [slot, id] of Object.entries(e.worn)) if (itemById[id] && itemById[id].slot === slot) state.worn[slot] = id;
+      for (const [slot, c] of Object.entries(e.tints || {})) if (state.worn[slot] && /^#[0-9a-f]{6}$/i.test(c)) state.tints[slot] = c;
+      if (!state.worn.hair) state.worn.hair = charById[state.char].defaultHair;
+      focus = null;
+      closeLayer('#viewer'); closeLayer('#album');
+      setTheme(e.theme); renderStage({ quiet: true }); markControls(); markWorn(); save();
+      sfx.tada(); toast('앨범에서 가져왔어요! 마음껏 바꿔보세요 ✏️');
+    }, '앨범에서 가져오면 지금 입은 옷이 사라져요.');
+  }
+  async function deleteEntry() {
+    const v = await ask({
+      icon: '🗑️', title: '이 사진을 지울까요?', text: '지우면 다시 돌릴 수 없어요.',
+      buttons: [{ label: '지우기', icon: '🗑️', value: 'del' }, { label: '그만두기', icon: '✋', value: 'cancel', kind: 'primary' }]
+    });
+    if (v !== 'del') return;
+    album.splice(viewIdx, 1); storeAlbum(); updateAlbumBadge(); sfx.take();
+    const page = pageNow;
+    if (!album.length) { closeLayer('#viewer'); renderAlbum(0); return; }
+    viewIdx = Math.min(viewIdx, album.length - 1);
+    renderViewer(); renderAlbum(page);
+    toast('지웠어요');
   }
 
   function savePicture() {
@@ -361,8 +573,36 @@
   document.title = D.title; $('#title').textContent = D.title;
   renderThemes(); renderCharacterControls(); buildPaint();
   $('#btn-random').addEventListener('click', randomOutfit);
-  $('#btn-reset').addEventListener('click', resetOutfit);
-  $('#btn-save').addEventListener('click', savePicture);
+  $('#btn-new').addEventListener('click', newStart);
+  $('#btn-photo').addEventListener('click', savePicture);
+  $('#btn-savealbum').addEventListener('click', saveToAlbum);
+  $('#btn-album').addEventListener('click', openAlbum);
+  $('#album-close').addEventListener('click', () => closeLayer('#album'));
+  $('#page-prev').addEventListener('click', () => goPage(-1));
+  $('#page-next').addEventListener('click', () => goPage(1));
+  $('#book-pages').addEventListener('scroll', markPage, { passive: true });
+  $('#view-prev').addEventListener('click', () => stepViewer(-1));
+  $('#view-next').addEventListener('click', () => stepViewer(1));
+  $('#view-close').addEventListener('click', () => closeLayer('#viewer'));
+  $('#view-load').addEventListener('click', loadEntry);
+  $('#view-del').addEventListener('click', deleteEntry);
+  // 바깥(어두운 곳)을 누르면 닫혀요
+  for (const id of ['#album', '#viewer']) {
+    $(id).addEventListener('click', (ev) => { if (ev.target === $(id)) closeLayer(id); });
+  }
+  $('#ask').addEventListener('click', (ev) => { if (ev.target === $('#ask') && $('#ask')._done) $('#ask')._done($('#ask').dataset.cancel); });
+  document.addEventListener('keydown', (ev) => {
+    const top = topLayer();
+    if (!top) return;
+    if (ev.key === 'Escape') {
+      if (top.el.id === 'ask') $('#ask')._done($('#ask').dataset.cancel); else closeLayer('#' + top.el.id);
+    } else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+      const d = ev.key === 'ArrowLeft' ? -1 : 1;
+      if (top.el.id === 'viewer') stepViewer(d); else if (top.el.id === 'album') goPage(d);
+    }
+  });
+  matchMedia('(max-width: 700px)').addEventListener('change', () => { if (!$('#album').hidden) renderAlbum(0); });
+  updateAlbumBadge();
   $('#btn-sound').addEventListener('click', () => {
     state.sound = !state.sound; save(); markControls();
     if (state.sound) sfx.tap();
