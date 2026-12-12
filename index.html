@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=1.0.0">
+  <link rel="stylesheet" href="css/style.css?v=1.1.0">
 </head>
 <body>
   <main class="app" id="app" data-theme="girl">
@@ -23,6 +23,7 @@
       </div>
 
       <div class="controls">
+        <button type="button" class="me" id="btn-me" aria-label="내 얼굴 아이콘 정하기">🙂</button>
         <div class="group" id="chars" role="group" aria-label="캐릭터 고르기"></div>
         <div class="group" id="tones" role="group" aria-label="피부색 고르기"></div>
         <div class="group actions" role="group" aria-label="놀이 버튼">
@@ -49,7 +50,7 @@
   </main>
 
   <footer class="ver" id="ver">
-    <span id="ver-text">v1.0.0</span>
+    <span id="ver-text">v1.1.0</span>
     <button type="button" id="btn-refresh" aria-label="새 버전이 있는지 확인하고 새로고침하기"><span aria-hidden="true">🔄</span> 새로고침</button>
   </footer>
 
@@ -85,6 +86,26 @@
     </div>
   </div>
 
+  <!-- 내 얼굴 아이콘 (사진은 이 기기의 브라우저에만 저장돼요) -->
+  <div class="overlay" id="me" hidden role="dialog" aria-modal="true" aria-labelledby="me-title">
+    <div class="ask-card me-card">
+      <h2 id="me-title">내 얼굴 아이콘</h2>
+      <p id="me-help">사진을 고르고 손가락으로 움직여서 얼굴을 동그라미 가운데에 맞춰요.<br>사진은 이 기기에만 저장돼요.</p>
+      <div class="me-crop" id="me-crop">
+        <canvas id="me-canvas" width="280" height="280" aria-label="얼굴 맞추기"></canvas>
+        <div class="me-empty" id="me-empty" aria-hidden="true">🙂</div>
+      </div>
+      <input type="range" id="me-zoom" min="100" max="320" value="100" aria-label="크게 작게" hidden>
+      <input type="file" id="me-file" accept="image/*" hidden>
+      <div class="ask-buttons">
+        <button type="button" class="act wide" id="me-pick"><span aria-hidden="true">📷</span><b>사진 고르기</b></button>
+        <button type="button" class="act wide primary" id="me-save" disabled><span aria-hidden="true">✅</span><b>이 얼굴로 정하기</b></button>
+        <button type="button" class="act wide" id="me-remove" hidden><span aria-hidden="true">🗑️</span><b>아이콘 지우기</b></button>
+        <button type="button" class="act wide" id="me-close"><span aria-hidden="true">✕</span><b>닫기</b></button>
+      </div>
+    </div>
+  </div>
+
   <!-- 물어보기 -->
   <div class="overlay" id="ask" hidden role="alertdialog" aria-modal="true" aria-labelledby="ask-title">
     <div class="ask-card">
@@ -95,9 +116,9 @@
     </div>
   </div>
 
-  <script src="data/version.js?v=1.0.0"></script>
-  <script src="data/manifest.js?v=1.0.0"></script>
-  <script src="data/svg-bundle.js?v=1.0.0"></script>
-  <script src="js/app.js?v=1.0.0"></script>
+  <script src="data/version.js?v=1.1.0"></script>
+  <script src="data/manifest.js?v=1.1.0"></script>
+  <script src="data/svg-bundle.js?v=1.1.0"></script>
+  <script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>

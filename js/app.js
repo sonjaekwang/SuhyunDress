@@ -640,6 +640,103 @@
     state.sound = !state.sound; save(); markControls();
     if (state.sound) sfx.tap();
   });
+  /* ---------- 내 얼굴 아이콘 (사진은 이 기기의 브라우저에만 저장돼요. 서버로 보내지 않아요) ---------- */
+  const FKEY = 'suhyun-dress-face-v1', FS = 280;
+  const favicon = document.querySelector('link[rel="icon"]');
+  const favOrig = { href: favicon && favicon.getAttribute('href'), type: favicon && favicon.getAttribute('type') };
+  let face = null;
+  try { face = localStorage.getItem(FKEY); } catch (e) { /* 없어도 괜찮아요 */ }
+  function applyFace() {
+    const b = $('#btn-me'); b.replaceChildren();
+    if (face) { const i = new Image(); i.alt = ''; i.src = face; i.draggable = false; b.appendChild(i); b.classList.add('has'); }
+    else { b.textContent = '🙂'; b.classList.remove('has'); }
+    if (favicon) {
+      favicon.setAttribute('href', face || favOrig.href);
+      if (face) favicon.setAttribute('type', 'image/jpeg'); else if (favOrig.type) favicon.setAttribute('type', favOrig.type);
+    }
+  }
+
+  const meCv = $('#me-canvas'), meCx = meCv.getContext('2d');
+  let mePic = null, meUrl = null, meZoom = 1, meX = 0, meY = 0;
+  const meBase = () => Math.max(FS / mePic.naturalWidth, FS / mePic.naturalHeight);
+  function meClamp() {
+    const sc = meBase() * meZoom, mx = Math.max(0, (mePic.naturalWidth * sc - FS) / 2), my = Math.max(0, (mePic.naturalHeight * sc - FS) / 2);
+    meX = Math.max(-mx, Math.min(mx, meX)); meY = Math.max(-my, Math.min(my, meY));
+  }
+  function meDraw(ctx = meCx, k = 1) {
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, FS * k, FS * k);
+    if (!mePic) return;
+    meClamp();
+    const sc = meBase() * meZoom, w = mePic.naturalWidth * sc, h = mePic.naturalHeight * sc;
+    ctx.drawImage(mePic, (FS / 2 - w / 2 + meX) * k, (FS / 2 - h / 2 + meY) * k, w * k, h * k);
+  }
+  function meState() {
+    const has = !!mePic;
+    $('#me-empty').hidden = has; $('#me-zoom').hidden = !has; $('#me-save').disabled = !has;
+    $('#me-remove').hidden = !face;
+    $('#me-pick b').textContent = has || face ? '다른 사진 고르기' : '사진 고르기';
+  }
+  function openMe() {
+    mePic = null; meZoom = 1; meX = meY = 0; $('#me-zoom').value = 100;
+    meCx.clearRect(0, 0, FS, FS); meDraw(); meState();
+    $('#me').style.setProperty('--accent', themeById[state.theme].color);
+    openLayer('#me', '#me-pick');
+  }
+  $('#btn-me').addEventListener('click', openMe);
+  $('#me-close').addEventListener('click', () => closeLayer('#me'));
+  $('#me-pick').addEventListener('click', () => $('#me-file').click());
+  $('#me-file').addEventListener('change', (ev) => {
+    const f = ev.target.files && ev.target.files[0]; ev.target.value = '';
+    if (!f) return;
+    if (meUrl) URL.revokeObjectURL(meUrl);
+    meUrl = URL.createObjectURL(f);
+    const img = new Image();
+    img.onload = () => {
+      mePic = img; meZoom = 1.4; meX = 0; meY = 0; $('#me-zoom').value = 140;
+      meY = FS; meClamp(); // 사진 위쪽(얼굴이 있는 쪽)부터 보여줘요
+      meDraw(); meState();
+    };
+    img.onerror = () => toast('이 사진은 열 수 없어요');
+    img.src = meUrl;
+  });
+  $('#me-zoom').addEventListener('input', (ev) => {
+    if (!mePic) return;
+    const z = ev.target.value / 100, r = z / meZoom; meZoom = z; meX *= r; meY *= r; meDraw();
+  });
+  let meDrag = null;
+  meCv.addEventListener('pointerdown', (ev) => { if (!mePic) return; meDrag = { x: ev.clientX, y: ev.clientY }; meCv.setPointerCapture(ev.pointerId); });
+  meCv.addEventListener('pointermove', (ev) => {
+    if (!meDrag) return;
+    const k = FS / meCv.getBoundingClientRect().width;
+    meX += (ev.clientX - meDrag.x) * k; meY += (ev.clientY - meDrag.y) * k; meDrag = { x: ev.clientX, y: ev.clientY }; meDraw();
+  });
+  const meEnd = () => { meDrag = null; };
+  meCv.addEventListener('pointerup', meEnd); meCv.addEventListener('pointercancel', meEnd);
+  meCv.addEventListener('wheel', (ev) => {
+    if (!mePic) return; ev.preventDefault();
+    const z = Math.max(1, Math.min(3.2, meZoom * (ev.deltaY < 0 ? 1.08 : 1 / 1.08))), r = z / meZoom; meZoom = z; meX *= r; meY *= r;
+    $('#me-zoom').value = Math.round(z * 100); meDraw();
+  }, { passive: false });
+  $('#me-save').addEventListener('click', () => {
+    if (!mePic) return;
+    const out = document.createElement('canvas'); out.width = out.height = 256;
+    meDraw(out.getContext('2d'), 256 / FS);
+    const url = out.toDataURL('image/jpeg', 0.85);
+    try { localStorage.setItem(FKEY, url); } catch (e) { toast('저장하지 못했어요'); return; }
+    face = url; applyFace(); closeLayer('#me'); sfx.tada(); sparkle('hat');
+    toast('내 얼굴 아이콘을 정했어요! 🙂');
+  });
+  $('#me-remove').addEventListener('click', async () => {
+    const v = await ask({
+      icon: '🗑️', title: '얼굴 아이콘을 지울까요?', text: '사진은 이 기기에서 지워져요.',
+      buttons: [{ label: '지우기', icon: '🗑️', value: 'del' }, { label: '그만두기', icon: '✋', value: 'cancel', kind: 'primary' }]
+    });
+    if (v !== 'del') return;
+    try { localStorage.removeItem(FKEY); } catch (e) { /* 괜찮아요 */ }
+    face = null; applyFace(); closeLayer('#me'); toast('지웠어요');
+  });
+  applyFace();
+
   const navEl = $('#themes');
   const updateMore = () => navEl.classList.toggle('more', navEl.scrollLeft + navEl.clientWidth < navEl.scrollWidth - 4);
   navEl.addEventListener('scroll', updateMore, { passive: true });

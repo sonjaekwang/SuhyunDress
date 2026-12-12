@@ -304,6 +304,31 @@ h1 { margin: 0; font-weight: 400; font-size: clamp(22px, 3.2vw, 34px); letter-sp
   .nav.big { width: 44px; height: 44px; }
 }
 
+/* ---------- 내 얼굴 아이콘 ---------- */
+.me {
+  align-self: center; flex: none; width: 56px; height: 56px; border-radius: 50%; overflow: hidden;
+  display: grid; place-items: center; font-size: 30px; line-height: 1;
+  background: var(--card); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .1s, box-shadow .1s;
+}
+.me:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.me img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.me-card { width: min(360px, 100%); }
+.me-crop {
+  position: relative; width: min(280px, 100%); aspect-ratio: 1; margin: 0 auto 12px;
+  border: 4px solid var(--ink); border-radius: 50%; overflow: hidden; background: var(--accent-soft);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.me-crop canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.me-empty { position: absolute; inset: 0; display: grid; place-items: center; font-size: 96px; pointer-events: none; }
+.me-empty[hidden] { display: none; }
+#me-zoom { width: min(280px, 100%); margin: 0 auto 14px; display: block; accent-color: var(--accent); }
+#me-zoom[hidden] { display: none; }
+.me-card .ask-buttons .act[hidden] { display: none; }
+.me-card .act:disabled { opacity: .45; pointer-events: none; }
+.me-card p { font-size: 15px; margin-bottom: 12px; }
+@media (max-height: 640px) { .me-crop { width: 200px; } .me-card { padding: 14px; } .me-card h2 { margin-top: 0; font-size: 20px; } .me-card p { display: none; } }
+
 /* ---------- 버전 · 새로고침 ---------- */
 .ver {
   height: var(--foot); display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -368,6 +393,7 @@ h1 { margin: 0; font-weight: 400; font-size: clamp(22px, 3.2vw, 34px); letter-sp
   .stage { flex: 0 0 auto; height: min(44dvh, 560px); }
   .controls { order: -1; flex: none; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 10px; width: 96px; }
   .controls .group { width: 100%; }
+  .me { align-self: center; width: 52px; height: 52px; font-size: 28px; }
   #chars { flex-direction: column; }
   #chars .chip { width: 100%; justify-content: center; height: 40px; padding: 0; font-size: 0; gap: 0; }
   #chars .chip span { font-size: 22px; }
@@ -417,6 +443,7 @@ h1 { margin: 0; font-weight: 400; font-size: clamp(22px, 3.2vw, 34px); letter-sp
 
 /* 키가 작은 가로 화면 (폰 가로 등) */
 @media (orientation: landscape) and (max-height: 560px) {
+  .me { width: 40px; height: 40px; font-size: 22px; border-width: 3px; box-shadow: 2px 2px 0 var(--ink); }
   .app { padding-top: 10px; padding-bottom: 10px; gap: 12px; }
   .stage { height: calc(100dvh - var(--foot) - 28px); border-width: 3px; border-radius: 22px; }
   .stage-wrap { gap: 10px; }
