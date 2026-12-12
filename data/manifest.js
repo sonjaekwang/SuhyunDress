@@ -51,7 +51,8 @@ window.SUHYUN_DATA = {
     { id: 'boy',       label: '남자',     icon: '⚽', color: '#4FA3F7' },
     { id: 'princess',  label: '공주',     icon: '👸', color: '#9B74E8' },
     { id: 'prince',    label: '왕자',     icon: '🤴', color: '#E9A91A' },
-    { id: 'christmas', label: '크리스마스', icon: '🎄', color: '#2E9E6B' }
+    { id: 'christmas', label: '크리스마스', icon: '🎄', color: '#2E9E6B' },
+    { id: 'hanbok',    label: '한복',     icon: '🌸', color: '#16A5A5' }
   ],
   // 주제 배경 그림: assets/backdrops/<theme>.svg
 
@@ -119,6 +120,20 @@ window.SUHYUN_DATA = {
     { id: 'x-scarf',   theme: 'christmas', slot: 'neck',   name: '목도리',   src: 'assets/items/christmas/neck-scarf.svg' },
     { id: 'x-cane',    theme: 'christmas', slot: 'hand',   name: '사탕 지팡이', src: 'assets/items/christmas/hand-cane.svg', crop: [230, 220, 130] },
     { id: 'x-gift',    theme: 'christmas', slot: 'hand',   name: '선물 상자', src: 'assets/items/christmas/hand-gift.svg', crop: [235, 310, 110] },
-    { id: 'x-tree',    theme: 'christmas', slot: 'hand',   name: '미니 트리', src: 'assets/items/christmas/hand-tree.svg', crop: [230, 270, 130] }
+    { id: 'x-tree',    theme: 'christmas', slot: 'hand',   name: '미니 트리', src: 'assets/items/christmas/hand-tree.svg', crop: [230, 270, 130] },
+
+    // ---- 한복 ----
+    { id: 'hb-daenggi', theme: 'hanbok', slot: 'hair',   name: '댕기머리',   src: 'assets/items/hanbok/hair-daenggi.svg', crop: [100, 50, 240] },
+    { id: 'hb-sangtu',  theme: 'hanbok', slot: 'hair',   name: '상투머리',   src: 'assets/items/hanbok/hair-sangtu.svg', crop: [100, 10, 220] },
+    { id: 'hb-jokduri', theme: 'hanbok', slot: 'hat',    name: '족두리',     src: 'assets/items/hanbok/hat-jokduri.svg' },
+    { id: 'hb-gat',     theme: 'hanbok', slot: 'hat',    name: '갓',         src: 'assets/items/hanbok/hat-gat.svg', crop: [70, 10, 260] },
+    { id: 'hb-pink',    theme: 'hanbok', slot: 'dress',  name: '분홍 한복',  src: 'assets/items/hanbok/dress-pink.svg' },
+    { id: 'hb-blue',    theme: 'hanbok', slot: 'dress',  name: '파랑 한복',  src: 'assets/items/hanbok/dress-blue.svg' },
+    { id: 'hb-jeogori', theme: 'hanbok', slot: 'top',    name: '저고리',     src: 'assets/items/hanbok/top-jeogori.svg' },
+    { id: 'hb-baji',    theme: 'hanbok', slot: 'bottom', name: '바지',       src: 'assets/items/hanbok/bottom-baji.svg' },
+    { id: 'hb-kkotsin', theme: 'hanbok', slot: 'shoes',  name: '꽃신',       src: 'assets/items/hanbok/shoes-kkotsin.svg' },
+    { id: 'hb-shoes',   theme: 'hanbok', slot: 'shoes',  name: '검정 신발',  src: 'assets/items/hanbok/shoes-dark.svg' },
+    { id: 'hb-fan',     theme: 'hanbok', slot: 'hand',   name: '부채',       src: 'assets/items/hanbok/hand-fan.svg', crop: [250, 200, 130] },
+    { id: 'hb-pouch',   theme: 'hanbok', slot: 'hand',   name: '복주머니',   src: 'assets/items/hanbok/hand-pouch.svg', crop: [240, 340, 130] }
   ]
 };

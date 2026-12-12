@@ -425,6 +425,79 @@ tree = P('M296 296 L274 338 H318 Z', '#2E9E6B') + P('M296 318 L268 364 H324 Z', 
 tree += C(284, 372, 5, '#E0463F', 2.5) + C(310, 360, 5, '#FFD45E', 2.5) + C(296, 330, 4.5, '#E0463F', 2.5)
 write(X + 'hand-tree.svg', svg(tree))
 
+# ------------------------------------------------------------------ 3차 추가: 한복 주제
+H = 'items/hanbok/'
+
+def goreum(color):  # 옷고름
+    return P('M203 258 Q196 296 188 322 L200 326 Q210 296 214 262 Z', color, 3) + P('M207 260 Q218 294 224 318 L212 322 Q206 292 202 264 Z', color, 3)
+
+def collar(strip):  # 깃(V자 동정)
+    return L('M184 204 L216 262', strip, 8) + L('M218 204 L192 244', strip, 8)
+
+def hanbok_girl(jacket, cuff, skirt, trim):
+    sk = 'M146 262 H254 C262 360 320 470 332 562 Q200 586 68 562 C80 470 138 360 146 262 Z'
+    s = P(sk, skirt) + shade('M68 562 Q200 586 332 562 L330 548 Q200 572 70 548 Z', .13)
+    s += hl('M128 440 C116 480 108 520 104 546', 5)
+    s += P('M146 262 H254 L256 272 H144 Z', trim, 3)
+    arms = [('l', 'M158 224 L134 336', 34), ('l', 'M242 224 L266 336', 34),
+            ('p', 'M150 206 Q172 198 190 203 Q200 214 210 203 Q228 198 250 206 L254 274 Q254 280 246 280 L154 280 Q146 280 146 274 Z')]
+    s += sil(arms, jacket)
+    s += P('M114 330 Q132 340 152 330 L148 352 Q132 360 118 352 Z', cuff, 4) + P('M248 330 Q268 340 286 330 L282 352 Q268 360 252 352 Z', cuff, 4)
+    s += collar('#FFFFFF') + goreum(trim) + hl('M160 222 L146 300', 4)
+    return svg(s)
+write(H + 'dress-pink.svg', hanbok_girl('#FFE08A', '#FF9BC0', '#FF7AA8', '#E0463F'))
+write(H + 'dress-blue.svg', hanbok_girl('#FFFFFF', '#FFC83D', '#6DB8F7', '#3F96EE'))
+
+def hanbok_top(color, cuff, trim):
+    shapes = [('l', 'M158 224 L134 336', 34), ('l', 'M242 224 L266 336', 34),
+              ('p', 'M150 206 Q172 198 190 203 Q200 214 210 203 Q228 198 250 206 L254 346 Q254 354 246 354 L154 354 Q146 354 146 346 Z')]
+    s = sil(shapes, color)
+    s += P('M114 330 Q132 340 152 330 L148 352 Q132 360 118 352 Z', cuff, 4) + P('M248 330 Q268 340 286 330 L282 352 Q268 360 252 352 Z', cuff, 4)
+    s += collar('#FFFFFF') + goreum(trim) + hl('M160 222 L146 300', 4)
+    return svg(s)
+write(H + 'top-jeogori.svg', hanbok_top('#8CCBF7', '#FFFFFF', '#E0463F'))
+
+BAJI = 'M150 338 H250 C268 400 262 480 240 556 L238 578 H204 L200 410 L196 578 H162 L160 556 C138 480 132 400 150 338 Z'
+baji = P(BAJI, '#4FC08D') + P('M150 334 H250 V352 H150 Z', '#4FC08D') + L('M200 352 L200 408', INK, 3.5)
+baji += shade('M140 470 C138 500 150 540 160 556 L170 556 C158 520 150 490 150 470 Z', .12)
+baji += P('M160 548 H198 V568 H160 Z', '#E0463F', 3.5) + P('M202 548 H240 V568 H202 Z', '#E0463F', 3.5)
+baji += hl('M158 380 C152 420 150 450 154 480', 4)
+write(H + 'bottom-baji.svg', svg(baji))
+
+KS = 'M164 572 H200 V602 Q200 613 188 613 H148 Q138 613 138 602 Q140 592 150 594 Q160 588 164 572 Z'
+def kkotsin(color, accent, flower=True):
+    left = P(KS, color) + P('M139 604 H200 V609 Q200 613 190 613 H148 Q139 613 139 604 Z', accent, 3) + hl('M168 580 L168 590', 3.5)
+    if flower: left += P(star(176, 596, 6, 3), '#FFFFFF', 2)
+    return svg(left + mirror(left))
+write(H + 'shoes-kkotsin.svg', kkotsin('#FF7AA8', '#FFD45E'))
+write(H + 'shoes-dark.svg', kkotsin('#2B2540', '#FFFFFF', False))
+
+# 머리: 댕기머리, 상투
+braid = ''
+for i, (x, y) in enumerate(((266, 168), (270, 190), (272, 212), (274, 234), (275, 256))):
+    braid += f'<ellipse cx="{x}" cy="{y}" rx="12" ry="13" fill="#2B2540" stroke="{INK}" stroke-width="4"/>'
+braid += P('M262 274 L286 274 L292 304 L270 296 L252 306 Z', '#E0463F', 4) + P('M262 150 Q274 156 280 168 L262 172 Z', '#E0463F', 3)
+write(H + 'hair-daenggi.svg', svg(P(HAIR_FRONT['bangs'], '#2B2540') + hl(HAIR_HL) + braid))
+write(H + 'hair-sangtu.svg', svg(C(200, 50, 17, '#2B2540') + P(HAIR_FRONT['short'], '#2B2540') + hl(HAIR_HL) + L('M186 62 Q200 72 214 62', '#E0463F', 7)))
+
+# 모자: 족두리, 갓
+jok = P('M154 92 Q156 56 200 50 Q244 56 246 92 Z', '#2B2540') + hl('M168 76 Q176 64 192 60', 4)
+jok += C(200, 66, 8, '#E0463F', 3) + C(176, 82, 6, '#FFC83D', 3) + C(224, 82, 6, '#FFC83D', 3) + C(200, 86, 5, '#6DB8F7', 3)
+jok += ''.join(L(f'M{x} 92 L{x} {y}', '#FFC83D', 3) + C(x, y + 2, 4, '#4FC08D', 2.5) for x, y in ((156, 112), (244, 112)))
+write(H + 'hat-jokduri.svg', svg(jok))
+gat = P('M92 90 Q200 120 308 90 Q312 106 200 126 Q88 106 92 90 Z', '#2B2540') + P('M162 92 L166 44 Q200 30 234 44 L238 92 Q200 106 162 92 Z', '#2B2540')
+gat += hl('M172 52 Q200 42 228 50', 4) + L('M170 108 Q200 122 230 108', '#E0463F', 5) + shade('M96 98 Q200 126 304 98 L300 94 Q200 118 100 94 Z', .0)
+write(H + 'hat-gat.svg', svg(gat))
+
+# 소품: 부채, 복주머니
+fan = L('M270 352 L296 292', INK, 14) + L('M270 352 L296 292', '#C98F63', 8)
+fan += C(310, 258, 38, '#FFFFFF') + f'<path d="M272 258 A38 38 0 0 1 348 258 A19 19 0 0 1 310 258 A19 19 0 0 0 272 258 Z" fill="#E0463F"/>' + f'<path d="M272 258 A38 38 0 0 0 348 258 A19 19 0 0 0 310 258 A19 19 0 0 1 272 258 Z" fill="#3F96EE"/>' + f'<circle cx="310" cy="258" r="38" fill="none" stroke="{INK}" stroke-width="4"/>'
+write(H + 'hand-fan.svg', svg(fan))
+pouch = L('M272 352 Q282 362 292 366', INK, 4) + P('M270 376 Q262 414 294 424 Q326 414 318 376 Q306 366 294 372 Q282 366 270 376 Z', '#E0463F')
+pouch += P('M270 376 Q282 366 294 372 Q306 366 318 376 L316 388 Q294 396 272 388 Z', '#FFD45E') + P(star(294, 406, 9, 4), '#FFD45E', 2.5) + hl('M274 396 Q272 408 278 416', 3.5)
+pouch += L('M294 424 L294 446', '#FFD45E', 6) + C(294, 450, 5, '#FFD45E', 3)
+write(H + 'hand-pouch.svg', svg(pouch))
+
 # ------------------------------------------------------------------ backdrops (tiles)
 def tile(shapes, bg, name):
     write(f'backdrops/{name}.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160"><rect width="160" height="160" fill="{bg}"/>{shapes}</svg>\n')
@@ -438,6 +511,9 @@ tile(st(32, 38, 12, '#fff', .9) + st(116, 70, 9, '#fff', .9) + st(70, 128, 14, '
 tile(st(36, 40, 12, '#F2B632', .4) + f'<path d="M96 100 L100 80 L110 90 L120 76 L130 90 L140 80 L144 100 Z" fill="#F2B632" opacity=".3"/>' + st(60, 128, 8, '#fff', .8) + st(130, 30, 8, '#fff', .8), '#FFF0C9', 'prince')
 snow = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" opacity=".9"/>' for x, y, r in ((24, 30, 5), (90, 18, 4), (130, 70, 6), (50, 90, 4), (110, 132, 5), (20, 140, 3), (76, 60, 3)))
 tile(snow, '#D8F0E4', 'christmas')
+def blossom(cx, cy, r, col, op):
+    return ''.join(f'<circle cx="{cx+r*math.cos(math.radians(a)):.1f}" cy="{cy+r*math.sin(math.radians(a)):.1f}" r="{r*0.62:.1f}" fill="{col}" opacity="{op}"/>' for a in range(-90, 270, 72)) + f'<circle cx="{cx}" cy="{cy}" r="{r*0.4:.1f}" fill="#FFD45E" opacity="{min(1, op+.4)}"/>'
+tile(blossom(34, 38, 11, '#FF9BC0', .45) + blossom(112, 92, 13, '#FF9BC0', .4) + blossom(52, 128, 8, '#fff', .9) + blossom(136, 30, 8, '#fff', .9) + '<circle cx="84" cy="64" r="5" fill="#16A5A5" opacity=".25"/><circle cx="20" cy="92" r="4" fill="#16A5A5" opacity=".25"/>', '#D9F1EE', 'hanbok')
 
 # favicon
 write('favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#FFE3EE"/><circle cx="32" cy="28" r="14" fill="#FBD9BF" stroke="#4A3566" stroke-width="3"/><path d="M18 28 C16 14 30 10 32 10 C40 10 50 16 46 28 C42 20 36 18 32 18 C26 20 20 22 18 28 Z" fill="#8A5A3C" stroke="#4A3566" stroke-width="3" stroke-linejoin="round"/><path d="M14 52 Q32 38 50 52 Z" fill="#FF7AA8" stroke="#4A3566" stroke-width="3" stroke-linejoin="round"/></svg>\n')

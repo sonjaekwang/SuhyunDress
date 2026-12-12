@@ -21,7 +21,7 @@
 ```
 
 - `id`: 겹치지 않는 영어 이름
-- `theme`: `girl` `boy` `princess` `prince` `christmas` 중 하나
+- `theme`: `girl` `boy` `princess` `prince` `christmas` `hanbok` 중 하나
 - `slot`: 아래 부위 표 참고
 - `back`: (선택) 몸 뒤에 그려지는 그림 경로
 - `crop`: (선택) 버튼 미리보기 영역 `[x, y, 크기]` (손에 드는 물건처럼 작은 것에 사용)

@@ -166,6 +166,7 @@ h1 { margin: 0; font-weight: 400; font-size: clamp(22px, 3.2vw, 34px); letter-sp
 [data-theme="princess"]  { --accent: #9B74E8; }
 [data-theme="prince"]    { --accent: #E3A00F; }
 [data-theme="christmas"] { --accent: #2E9E6B; }
+[data-theme="hanbok"]    { --accent: #16A5A5; }
 
 /* ---------- 작은 화면 (세로 휴대폰·태블릿) ---------- */
 @media (max-width: 860px) {
@@ -182,11 +183,37 @@ h1 { margin: 0; font-weight: 400; font-size: clamp(22px, 3.2vw, 34px); letter-sp
   .theme { font-size: 22px; }
 }
 @media (max-width: 520px) {
+  .theme b { font-size: 10px; letter-spacing: -.04em; }
   .chip { font-size: 0; gap: 0; padding: 0 12px; }
   .chip span { font-size: 22px; }
   .act b { display: none; }
   .act { min-width: 46px; height: 42px; }
 }
+/* ---------- 세로 화면 (폰·태블릿 세로) ----------
+   버튼을 캐릭터 옆 세로줄로 옮겨서 옷장이 더 넓게 보이게 합니다. */
+@media (orientation: portrait) and (max-width: 860px) {
+  .stage-wrap { flex-direction: row; gap: 10px; align-items: center; justify-content: center; }
+  .stage { flex: 0 0 auto; height: min(44dvh, 560px); }
+  .controls { order: -1; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 10px; width: 96px; }
+  .controls .group { width: 100%; }
+  #chars { flex-direction: column; }
+  #chars .chip { width: 100%; justify-content: center; height: 40px; padding: 0; font-size: 0; gap: 0; }
+  #chars .chip span { font-size: 22px; }
+  #tones, .actions { display: grid; grid-template-columns: repeat(2, 1fr); justify-items: center; gap: 8px; }
+  .tone { width: 32px; height: 32px; }
+  .act { width: 100%; min-width: 0; height: 44px; font-size: 20px; }
+  .act b { display: none; }
+}
+@media (orientation: portrait) and (min-width: 600px) and (max-width: 860px) {
+  .controls { width: 132px; gap: 14px; }
+  #chars .chip { font-size: 17px; gap: 6px; padding: 0 8px; height: 44px; }
+  #chars .chip span { font-size: 20px; }
+  .tone { width: 40px; height: 40px; }
+  .act { height: 60px; font-size: 22px; }
+  .act b { display: block; font-size: 12px; white-space: nowrap; }
+  .row { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 14px; }
+}
+
 /* ---------- 가로 화면 (태블릿 가로 · 폰 가로) ----------
    왼쪽: 버튼 세로줄 / 가운데: 화면 높이에 꽉 찬 캐릭터 / 오른쪽: 옷장 */
 @media (orientation: landscape) and (min-width: 700px) {
