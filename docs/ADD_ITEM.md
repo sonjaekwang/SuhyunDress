@@ -29,7 +29,7 @@ python3 tools/build_bundle.py
 ```
 
 - `id`: 겹치지 않는 영어 이름
-- `theme`: `girl` `boy` `princess` `prince` `christmas` `hanbok` `halloween` `animal` `jobs` 중 하나
+- `theme`: `girl` `boy` `princess` `prince` `christmas` `hanbok` `halloween` `animal` `jobs` `hero` `tale` 중 하나
 - `slot`: 아래 부위 표 참고. 얼굴 그림은 `assets/items/face/`에 두고 여러 주제에서 같이 써도 됩니다.
 - `back`: (선택) 몸 뒤에 그려지는 그림 경로
 - `tint`: (선택) 색 바꾸기에서 바뀔 "주인공 색"(예: `'#FF9BC0'`). 비우면 가장 넓은 색 면을 자동으로 찾습니다. 자동으로 찾은 색이 틀리면(예: 선으로만 그린 부분이 주인공일 때) 직접 적어주세요.
